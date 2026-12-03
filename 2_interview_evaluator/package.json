@@ -1,0 +1,27 @@
+{
+  "name": "assignment-02-interview-evaluator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Interview Feedback System",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\" \"*.md\" \"*.json\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"*.md\" \"*.json\""
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "dotenv": "^16.4.7",
+    "@langchain/core": "^1.5.2",
+    "@langchain/openai": "^1.8.6"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4",
+    "prettier": "3.10.2"
+  }
+}
