@@ -1,0 +1,12 @@
+### Health
+GET http://localhost:3001/health
+
+### AI Customer Support Assistant
+POST http://localhost:3001/support/reply
+Content-Type: application/json
+
+{
+  "customerName": "Rahul",
+  "complaint": "I received a damaged product yesterday.",
+  "tone": "professional"
+}
