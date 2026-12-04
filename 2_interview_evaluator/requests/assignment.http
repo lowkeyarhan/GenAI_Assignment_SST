@@ -1,0 +1,13 @@
+### Health
+GET http://localhost:3002/health
+
+### AI Interview Feedback System
+POST http://localhost:3002/interview/evaluate
+Content-Type: application/json
+
+{
+  "topic": "JavaScript",
+  "difficulty": "beginner",
+  "question": "What is a closure in JavaScript?",
+  "candidateAnswer": "A closure is when a function is inside another function."
+}
