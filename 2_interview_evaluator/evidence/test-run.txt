@@ -1,0 +1,27 @@
+Project: assignment-02-interview-evaluator
+Executed: node --test tests/http.test.js
+Scope: Dependency-free tests only. No npm packages are installed in the build container.
+Not covered by this run: service/agent/tool tests that import LangChain or Zod, Express/Supertest API tests, live OpenAI/Tavily calls, and manual screenshots. These are included for execution after npm install and local API configuration.
+
+TAP version 13
+# Subtest: extracts text from strings and content blocks
+ok 1 - extracts text from strings and content blocks
+  ---
+  duration_ms: 0.885107
+  type: 'test'
+  ...
+# Subtest: recognizes required non-empty strings
+ok 2 - recognizes required non-empty strings
+  ---
+  duration_ms: 0.18562
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.253995
