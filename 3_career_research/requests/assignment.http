@@ -1,0 +1,13 @@
+### Health
+GET http://localhost:3003/health
+
+### AI Career Research Assistant
+POST http://localhost:3003/career/analyze
+Content-Type: application/json
+
+{
+  "targetRole": "Backend Developer",
+  "currentSkills": ["JavaScript", "Node.js", "Express", "MongoDB"],
+  "experienceLevel": "Fresher",
+  "location": "India"
+}

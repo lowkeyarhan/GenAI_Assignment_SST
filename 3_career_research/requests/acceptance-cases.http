@@ -1,0 +1,29 @@
+### Test case 1
+POST http://localhost:3003/career/analyze
+Content-Type: application/json
+
+{"targetRole":"Backend Developer","currentSkills":["Java","Spring Boot","SQL"],"experienceLevel":"Fresher","location":"India"}
+
+### Test case 2
+POST http://localhost:3003/career/analyze
+Content-Type: application/json
+
+{"targetRole":"Frontend Developer","currentSkills":["React","CSS"],"experienceLevel":"Intern","location":"India"}
+
+### Test case 3
+POST http://localhost:3003/career/analyze
+Content-Type: application/json
+
+{"targetRole":"AI Engineer","currentSkills":[],"experienceLevel":"Beginner","location":"Remote"}
+
+### Test case 4
+POST http://localhost:3003/career/analyze
+Content-Type: application/json
+
+{"targetRole":"Backend Engineer","currentSkills":["Node.js"],"experienceLevel":"Junior","location":"Bengaluru, India"}
+
+### Test case 5
+POST http://localhost:3003/career/analyze
+Content-Type: application/json
+
+{"targetRole":"Data Engineer","currentSkills":["Python","SQL"],"experienceLevel":"Fresher","location":"India"}
