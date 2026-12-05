@@ -1,0 +1,45 @@
+Project: assignment-04-university-helpdesk
+Executed: node --test tests/domain.test.js tests/http.test.js
+Scope: Dependency-free tests only. No npm packages are installed in the build container.
+Not covered by this run: service/agent/tool tests that import LangChain or Zod, Express/Supertest API tests, live OpenAI/Tavily calls, and manual screenshots. These are included for execution after npm install and local API configuration.
+
+TAP version 13
+# Subtest: normalizes casing and extra whitespace
+ok 1 - normalizes casing and extra whitespace
+  ---
+  duration_ms: 1.441458
+  type: 'test'
+  ...
+# Subtest: returns the stored information for a known topic
+ok 2 - returns the stored information for a known topic
+  ---
+  duration_ms: 1.23776
+  type: 'test'
+  ...
+# Subtest: does not invent information for an unknown topic
+ok 3 - does not invent information for an unknown topic
+  ---
+  duration_ms: 0.19865
+  type: 'test'
+  ...
+# Subtest: extracts text content blocks
+ok 4 - extracts text content blocks
+  ---
+  duration_ms: 0.59569
+  type: 'test'
+  ...
+# Subtest: selects the final assistant message rather than tool output
+ok 5 - selects the final assistant message rather than tool output
+  ---
+  duration_ms: 0.167243
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.922629
