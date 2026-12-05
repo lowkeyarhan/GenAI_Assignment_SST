@@ -1,0 +1,10 @@
+### Health
+GET http://localhost:3004/health
+
+### AI University Helpdesk Agent
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{
+  "prompt": "What happens if my attendance is 70%?"
+}

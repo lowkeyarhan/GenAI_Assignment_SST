@@ -1,0 +1,35 @@
+### Test case 1
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"Can I enter the library at 9 PM?"}
+
+### Test case 2
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"When must I pay semester fees?"}
+
+### Test case 3
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"Is 70% attendance enough?"}
+
+### Test case 4
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"When are exams and fees due?"}
+
+### Test case 5
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"What is the hostel Wi-Fi password?"}
+
+### Test case 6
+POST http://localhost:3004/helpdesk/chat
+Content-Type: application/json
+
+{"prompt":"Does 9.2 CGPA guarantee a scholarship?"}
