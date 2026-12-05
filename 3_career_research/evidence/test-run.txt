@@ -1,0 +1,39 @@
+Project: assignment-03-career-research
+Executed: node --test tests/http.test.js
+Scope: Dependency-free tests only. No npm packages are installed in the build container.
+Not covered by this run: service/agent/tool tests that import LangChain or Zod, Express/Supertest API tests, live OpenAI/Tavily calls, and manual screenshots. These are included for execution after npm install and local API configuration.
+
+TAP version 13
+# Subtest: extracts text from strings and content blocks
+ok 1 - extracts text from strings and content blocks
+  ---
+  duration_ms: 0.634478
+  type: 'test'
+  ...
+# Subtest: selects final assistant message, not tool output
+ok 2 - selects final assistant message, not tool output
+  ---
+  duration_ms: 0.144658
+  type: 'test'
+  ...
+# Subtest: collects only valid HTTP(S) URLs from tool results
+ok 3 - collects only valid HTTP(S) URLs from tool results
+  ---
+  duration_ms: 0.766689
+  type: 'test'
+  ...
+# Subtest: removes unverified model-generated URLs
+ok 4 - removes unverified model-generated URLs
+  ---
+  duration_ms: 0.296408
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.298135
