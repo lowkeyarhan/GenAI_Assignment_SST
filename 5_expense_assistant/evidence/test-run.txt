@@ -1,0 +1,51 @@
+Project: assignment-05-expense-assistant
+Executed: node --test tests/domain.test.js tests/http.test.js
+Scope: Dependency-free tests only. No npm packages are installed in the build container.
+Not covered by this run: service/agent/tool tests that import LangChain or Zod, Express/Supertest API tests, live OpenAI/Tavily calls, and manual screenshots. These are included for execution after npm install and local API configuration.
+
+TAP version 13
+# Subtest: calculates the reference total
+ok 1 - calculates the reference total
+  ---
+  duration_ms: 0.881491
+  type: 'test'
+  ...
+# Subtest: calculates category totals and handles unknown categories
+ok 2 - calculates category totals and handles unknown categories
+  ---
+  duration_ms: 2.229228
+  type: 'test'
+  ...
+# Subtest: returns descending category breakdown
+ok 3 - returns descending category breakdown
+  ---
+  duration_ms: 0.477661
+  type: 'test'
+  ...
+# Subtest: calculates remaining budget and proposed purchase exactly
+ok 4 - calculates remaining budget and proposed purchase exactly
+  ---
+  duration_ms: 0.612395
+  type: 'test'
+  ...
+# Subtest: extracts text content blocks
+ok 5 - extracts text content blocks
+  ---
+  duration_ms: 1.091679
+  type: 'test'
+  ...
+# Subtest: selects the final assistant message rather than tool output
+ok 6 - selects the final assistant message rather than tool output
+  ---
+  duration_ms: 0.233282
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.59117
