@@ -1,0 +1,10 @@
+### Health
+GET http://localhost:3005/health
+
+### AI Smart Expense Assistant
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{
+  "prompt": "Where am I spending the most money and how much budget is left?"
+}

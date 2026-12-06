@@ -1,0 +1,41 @@
+### Test case 1
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much have I spent?"}
+
+### Test case 2
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much did I spend on food?"}
+
+### Test case 3
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Which category is highest?"}
+
+### Test case 4
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much budget remains?"}
+
+### Test case 5
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"Can I spend another ₹8,000?"}
+
+### Test case 6
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How can I reduce expenses?"}
+
+### Test case 7
+POST http://localhost:3005/expenses/chat
+Content-Type: application/json
+
+{"prompt":"How much did I spend on rent?"}
