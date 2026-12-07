@@ -1,0 +1,87 @@
+Project: assignment-06-shopping-advisor
+Executed: node --test tests/domain.test.js tests/http.test.js
+Scope: Dependency-free tests only. No npm packages are installed in the build container.
+Not covered by this run: service/agent/tool tests that import LangChain or Zod, Express/Supertest API tests, live OpenAI/Tavily calls, and manual screenshots. These are included for execution after npm install and local API configuration.
+
+TAP version 13
+# Subtest: parses RAM safely
+ok 1 - parses RAM safely
+  ---
+  duration_ms: 2.33027
+  type: 'test'
+  ...
+# Subtest: finds products by normalized names
+ok 2 - finds products by normalized names
+  ---
+  duration_ms: 0.399633
+  type: 'test'
+  ...
+# Subtest: applies inclusive maximum price and minimum RAM
+ok 3 - applies inclusive maximum price and minimum RAM
+  ---
+  duration_ms: 1.072911
+  type: 'test'
+  ...
+# Subtest: checks stock and unknown products
+ok 4 - checks stock and unknown products
+  ---
+  duration_ms: 0.22467
+  type: 'test'
+  ...
+# Subtest: calculates a bundle total and checks the budget
+ok 5 - calculates a bundle total and checks the budget
+  ---
+  duration_ms: 0.46974
+  type: 'test'
+  ...
+# Subtest: does not mark a bundle purchasable when stock is insufficient
+ok 6 - does not mark a bundle purchasable when stock is insufficient
+  ---
+  duration_ms: 0.209397
+  type: 'test'
+  ...
+# Subtest: does not mark an unknown product bundle purchasable
+ok 7 - does not mark an unknown product bundle purchasable
+  ---
+  duration_ms: 0.355457
+  type: 'test'
+  ...
+# Subtest: checks combined stock when the same product appears more than once
+ok 8 - checks combined stock when the same product appears more than once
+  ---
+  duration_ms: 0.193383
+  type: 'test'
+  ...
+# Subtest: extracts text from strings and content blocks
+ok 9 - extracts text from strings and content blocks
+  ---
+  duration_ms: 0.95951
+  type: 'test'
+  ...
+# Subtest: selects final assistant message, not tool output
+ok 10 - selects final assistant message, not tool output
+  ---
+  duration_ms: 0.192682
+  type: 'test'
+  ...
+# Subtest: collects only valid HTTP(S) URLs from tool results
+ok 11 - collects only valid HTTP(S) URLs from tool results
+  ---
+  duration_ms: 1.050167
+  type: 'test'
+  ...
+# Subtest: removes unverified model-generated URLs
+ok 12 - removes unverified model-generated URLs
+  ---
+  duration_ms: 0.46956
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 78.227403
