@@ -1,0 +1,42 @@
+### Test case 1
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"What is the price of MacBook Air?"}
+
+### Test case 2
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Show laptops under or equal to ₹60,000."}
+
+### Test case 3
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Is Dell Inspiron available?"}
+
+### Test case 4
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Recommend an available laptop under ₹60,000 with at least 16GB RAM."}
+
+### Test case 5
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Compare ASUS Vivobook with online prices."}
+
+### Test case 6
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"What is an operating system?"}
+
+### Test case 7: Bundle price and budget check
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{"prompt":"Can I buy one ASUS Vivobook and one Logitech Mouse within a ₹60,000 budget? Check the combined price and stock."}
+

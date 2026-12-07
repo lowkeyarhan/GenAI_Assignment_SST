@@ -1,0 +1,10 @@
+### Health
+GET http://localhost:3006/health
+
+### AI Shopping Advisor and Market Comparison Agent
+POST http://localhost:3006/shopping/chat
+Content-Type: application/json
+
+{
+  "prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"
+}
