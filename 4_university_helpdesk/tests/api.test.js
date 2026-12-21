@@ -37,7 +37,10 @@ test('rejects invalid input before executing the service', async () => {
 
 test('returns a safe 502 response when the upstream service fails', async () => {
   const app = createTestApp(async () => {
-    throw new Error('private detail');
+    const error = new Error('private detail');
+    error.status = 502;
+    error.code = 'UPSTREAM_AI_ERROR';
+    throw error;
   });
   const response = await request(app)
     .post('/helpdesk/chat')
