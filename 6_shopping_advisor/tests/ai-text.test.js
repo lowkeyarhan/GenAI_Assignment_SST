@@ -6,7 +6,7 @@ import {
   collectToolSourceUrls,
   formatSourceAppendix,
   stripModelGeneratedUrls
-} from '../src/services/aiText.js';
+} from '../../shared/aiText.js';
 
 test('extracts text from strings and content blocks', () => {
   assert.equal(getTextContent('  direct answer  '), 'direct answer');

@@ -1,13 +1,13 @@
 import { z } from 'zod';
 import { createShoppingAgent } from './agent.js';
-import { buildUserMessage, AGENT_RECURSION_LIMIT } from './agent-utils.js';
+import { buildUserMessage, AGENT_RECURSION_LIMIT } from '../../../shared/agentUtils.js';
 import {
   getFinalAgentText,
   collectToolSourceUrls,
   formatSourceAppendix,
   stripModelGeneratedUrls,
   createUpstreamError
-} from './aiText.js';
+} from '../../../shared/aiText.js';
 
 const requestSchema = z.object({
   prompt: z.string().trim().min(1).max(4_000)
