@@ -1,0 +1,17 @@
+{
+  "name": "genai-assignments",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared LLM configuration for the six Week 1 GenAI projects. Run npm install here once, then configure the root .env.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test shared/llm.test.js"
+  },
+  "dependencies": {
+    "@langchain/openai": "^1.8.6",
+    "dotenv": "^16.4.7"
+  }
+}
