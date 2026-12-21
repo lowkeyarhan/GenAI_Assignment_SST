@@ -1,5 +1,3 @@
-// View: the JSON shapes every endpoint sends back. No business logic here.
-
 export function validationError(message) {
   return { error: { code: 'VALIDATION_ERROR', message } };
 }
@@ -35,7 +33,6 @@ export function payloadTooLargeResponse() {
   };
 }
 
-// Send errors from async handlers to the Express error handler in app.js.
 export function asyncRoute(handler) {
   return (request, response, next) => Promise.resolve(handler(request, response, next)).catch(next);
 }

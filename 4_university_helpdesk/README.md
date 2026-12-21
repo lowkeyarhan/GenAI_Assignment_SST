@@ -12,15 +12,11 @@ There is **no Tavily search** in this assignment. University answers must come f
 
 - Node.js 20 or newer
 - npm
-- An OpenAI API key
+- One-time root setup (see the repo-root README): `npm install` at the root and a root `.env` — copy the root `.env.example` to `.env` and set `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` there. Any OpenAI-compatible endpoint works.
 
 ## Setup
 
-```bash
-cp .env.example .env
-```
-
-Add your OpenAI key to `.env`, then run:
+From this folder:
 
 ```bash
 npm install
@@ -28,7 +24,7 @@ npm test
 npm run dev
 ```
 
-The server starts on `http://localhost:3004` by default.
+The server starts on `http://localhost:3004` by default. Override per run with `PORT=3004 npm run dev` if needed.
 
 ## API
 
@@ -58,7 +54,6 @@ Unknown topics must be reported as unavailable. Questions covering multiple topi
 src/
   server.js                          entry point: builds everything once, then listen()
   app.js                             createApp({ routes }) + global error handler
-  config.js                          loads and validates environment variables
   routes/helpdeskRoutes.js           which URL goes to which controller
   controllers/helpdeskController.js  reads the request, calls the service, sends the response
   views/responses.js                 the JSON shapes every endpoint sends back
@@ -66,14 +61,16 @@ src/
   services/agent.js                  registers the custom university-information tool
   services/tools.js                  describes the tool, validates input with Zod, calls the lookup
   services/prompt.js                 system prompt: use the tool, never invent policies
-  services/aiModel.js                creates the one reusable ChatOpenAI client
   services/aiText.js                 helpers that read text out of agent results
   services/agent-utils.js            agent message/limit helpers
   models/data.js                     the university policies (pure data)
   models/domain.js                   plain JavaScript lookup against the data
 ```
 
-A request flows one way: **routes -> controller -> service -> model -> view**.
+The LLM client itself is not in this folder: `server.js` builds it with
+`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
+root `.env`. A request flows one way: **routes -> controller -> service ->
+model -> view**.
 Read `models/data.js` and `models/domain.js` first to understand what the tool
 knows, then follow the tool into `services/tools.js` and `services/agent.js`.
 

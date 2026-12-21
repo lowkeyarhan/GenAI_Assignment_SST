@@ -1,5 +1,3 @@
-// Helpers for reading text out of AI/agent results.
-
 export function getTextContent(content) {
   if (typeof content === 'string') return content.trim();
   if (!Array.isArray(content)) return '';
