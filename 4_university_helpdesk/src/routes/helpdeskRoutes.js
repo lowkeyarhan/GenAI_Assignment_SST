@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { asyncRoute } from '../views/responses.js';
+import { asyncRoute } from '../../../shared/errorHandler.js';
 
 export function createHelpdeskRoutes({ controller }) {
   const router = Router();
