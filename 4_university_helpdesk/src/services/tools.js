@@ -1,6 +1,6 @@
 import { tool } from 'langchain';
 import { z } from 'zod';
-import { getUniversityInformation } from './domain.js';
+import { getUniversityInformation } from '../models/domain.js';
 
 export function createUniversityInformationTool({
   lookup = getUniversityInformation,

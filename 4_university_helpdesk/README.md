@@ -52,17 +52,30 @@ The dataset contains policies for attendance, examinations, fees, library hours,
 
 Unknown topics must be reported as unavailable. Questions covering multiple topics may cause the agent to call the custom tool more than once.
 
-## Beginner code walkthrough
+## Folder structure (beginner MVC)
 
-1. `src/server.js` creates the model, service and Express app once.
-2. `src/app.js` defines `/helpdesk/chat`.
-3. `src/service.js` validates the question and invokes the agent.
-4. `src/agent.js` registers the custom university-information tool.
-5. `src/tools.js` describes the tool, validates its input with Zod and calls the lookup function.
-6. `src/domain.js` performs a normal JavaScript lookup against `src/data.js`.
-7. `src/prompt.js` tells the agent to use the tool and never invent policies.
+```text
+src/
+  server.js                          entry point: builds everything once, then listen()
+  app.js                             createApp({ routes }) + global error handler
+  config.js                          loads and validates environment variables
+  routes/helpdeskRoutes.js           which URL goes to which controller
+  controllers/helpdeskController.js  reads the request, calls the service, sends the response
+  views/responses.js                 the JSON shapes every endpoint sends back
+  services/helpdeskService.js        validates the question and invokes the agent
+  services/agent.js                  registers the custom university-information tool
+  services/tools.js                  describes the tool, validates input with Zod, calls the lookup
+  services/prompt.js                 system prompt: use the tool, never invent policies
+  services/aiModel.js                creates the one reusable ChatOpenAI client
+  services/aiText.js                 helpers that read text out of agent results
+  services/agent-utils.js            agent message/limit helpers
+  models/data.js                     the university policies (pure data)
+  models/domain.js                   plain JavaScript lookup against the data
+```
 
-Read `data.js` and `domain.js` first to understand what the tool knows. Then follow the tool into `tools.js` and `agent.js`.
+A request flows one way: **routes -> controller -> service -> model -> view**.
+Read `models/data.js` and `models/domain.js` first to understand what the tool
+knows, then follow the tool into `services/tools.js` and `services/agent.js`.
 
 ## Tests and manual requests
 

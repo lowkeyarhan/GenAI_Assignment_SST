@@ -1,10 +1,4 @@
-export function validationError(message) {
-  return { error: { code: 'VALIDATION_ERROR', message } };
-}
-
-export function isNonEmptyString(value) {
-  return typeof value === 'string' && value.trim().length > 0;
-}
+// Helpers for reading text out of AI/agent results.
 
 export function getTextContent(content) {
   if (typeof content === 'string') return content.trim();
@@ -21,10 +15,6 @@ export function createUpstreamError() {
   error.status = 502;
   error.code = 'UPSTREAM_AI_ERROR';
   return error;
-}
-
-export function asyncRoute(handler) {
-  return (request, response, next) => Promise.resolve(handler(request, response, next)).catch(next);
 }
 
 export function getFinalAgentText(result) {

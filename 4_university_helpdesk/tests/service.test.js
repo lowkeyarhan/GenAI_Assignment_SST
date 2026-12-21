@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createService, validateHelpdeskRequest } from '../src/service.js';
+import { createHelpdeskService, validateHelpdeskRequest } from '../src/services/helpdeskService.js';
 
 test('validates the helpdesk prompt', () => {
   assert.equal(validateHelpdeskRequest({ prompt: 'What is the attendance rule?' }), null);
@@ -8,7 +8,7 @@ test('validates the helpdesk prompt', () => {
 });
 
 test('returns the final assistant message after a tool call', async () => {
-  const service = createService({
+  const service = createHelpdeskService({
     agent: {
       invoke: async (input, options) => {
         assert.equal(input.messages[0].content, 'What is the attendance rule?');
@@ -29,7 +29,7 @@ test('returns the final assistant message after a tool call', async () => {
 });
 
 test('maps agent errors to HTTP 502', async () => {
-  const service = createService({
+  const service = createHelpdeskService({
     agent: {
       invoke: async () => {
         throw new Error('private provider detail');
@@ -37,8 +37,8 @@ test('maps agent errors to HTTP 502', async () => {
     }
   });
 
-  await assert.rejects(
-    () => service.execute({ prompt: 'test' }),
-    { status: 502, code: 'UPSTREAM_AI_ERROR' }
-  );
+  await assert.rejects(() => service.execute({ prompt: 'test' }), {
+    status: 502,
+    code: 'UPSTREAM_AI_ERROR'
+  });
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeTopic, getUniversityInformation } from '../src/domain.js';
+import { normalizeTopic, getUniversityInformation } from '../src/models/domain.js';
 
 test('normalizes casing and extra whitespace', () => {
   assert.equal(normalizeTopic('  Library   Hours '), 'library hours');
