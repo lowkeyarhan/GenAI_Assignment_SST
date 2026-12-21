@@ -71,6 +71,7 @@ src/
   routes/careerRoutes.js          which URL goes to which controller
   controllers/careerController.js reads the request, calls the service, sends the response
   views/responses.js              the JSON shapes every endpoint sends back
+  middleware/errorHandler.js      all thrown errors become JSON responses
   services/careerService.js       validates the profile, invokes the agent, extracts the answer
   services/agent.js               creates the LangChain agent and registers the search tool
   services/search-tool.js         wraps Tavily as a tool the agent can call

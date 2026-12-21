@@ -71,6 +71,7 @@ src/
   routes/expenseRoutes.js          which URL goes to which controller
   controllers/expenseController.js reads the request, calls the service, sends the response
   views/responses.js               the JSON shapes every endpoint sends back
+  middleware/errorHandler.js       all thrown errors become JSON responses
   services/expenseService.js       invokes the expense agent, extracts the final answer
   services/agent.js                registers the four custom tools
   services/tools.js                exposes the calculations to the agent using Zod schemas

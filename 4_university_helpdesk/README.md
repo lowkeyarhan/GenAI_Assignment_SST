@@ -57,6 +57,7 @@ src/
   routes/helpdeskRoutes.js           which URL goes to which controller
   controllers/helpdeskController.js  reads the request, calls the service, sends the response
   views/responses.js                 the JSON shapes every endpoint sends back
+  middleware/errorHandler.js         all thrown errors become JSON responses
   services/helpdeskService.js        validates the question and invokes the agent
   services/agent.js                  registers the custom university-information tool
   services/tools.js                  describes the tool, validates input with Zod, calls the lookup

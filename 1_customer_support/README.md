@@ -73,6 +73,7 @@ src/
   routes/supportRoutes.js          which URL goes to which controller
   controllers/supportController.js reads the request, calls the service, sends the response
   views/responses.js               the JSON shapes every endpoint sends back
+  middleware/errorHandler.js       all thrown errors become JSON responses
   services/supportService.js       the use case: validates input, calls the AI model
   services/prompt.js               system/user messages built from the policies
   services/aiText.js               helpers that read text out of AI results

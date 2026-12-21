@@ -42,6 +42,7 @@ src/
   routes/<name>Routes.js           which URL goes to which controller
   controllers/<name>Controller.js  reads the request, calls the service, sends the response
   views/responses.js               the JSON shapes every endpoint sends back
+  middleware/errorHandler.js       all thrown errors become JSON responses
   services/<name>Service.js        the use case (LLM / agent call, validation)
   services/prompt.js               system/user messages for the AI
   services/aiText.js               helpers that read text out of AI results

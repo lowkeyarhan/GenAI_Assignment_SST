@@ -72,6 +72,7 @@ src/
   routes/shoppingRoutes.js           which URL goes to which controller
   controllers/shoppingController.js  reads the request, calls the service, sends the response
   views/responses.js                 the JSON shapes every endpoint sends back
+  middleware/errorHandler.js         all thrown errors become JSON responses
   services/shoppingService.js        invokes the agent and appends verified search URLs
   services/agent.js                  registers the catalogue tools and the Tavily tool
   services/tools.js                  exposes lookup, filtering, stock checks and bundle totals

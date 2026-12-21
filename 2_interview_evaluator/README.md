@@ -69,6 +69,7 @@ src/
   routes/interviewRoutes.js          which URL goes to which controller
   controllers/interviewController.js reads the request, calls the service, sends the response
   views/responses.js                 the JSON shapes every endpoint sends back
+  middleware/errorHandler.js         all thrown errors become JSON responses
   services/interviewService.js       validates input, calls the AI model
   services/prompt.js                 system/user messages; rubric text in the model
   services/aiText.js                 helpers that read text out of AI results
