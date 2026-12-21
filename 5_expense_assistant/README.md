@@ -15,15 +15,11 @@ An agent that answers natural-language questions about a fixed sample of monthly
 
 - Node.js 20 or newer
 - npm
-- An OpenAI API key
+- One-time root setup (see the repo-root README): `npm install` at the root and a root `.env` — copy the root `.env.example` to `.env` and set `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` there. Any OpenAI-compatible endpoint works.
 
 ## Setup
 
-```bash
-cp .env.example .env
-```
-
-Add your OpenAI API key to `.env`, then run:
+From this folder:
 
 ```bash
 npm install
@@ -31,7 +27,7 @@ npm test
 npm run dev
 ```
 
-The server starts on `http://localhost:3005` by default.
+The server starts on `http://localhost:3005` by default. Override per run with `PORT=3005 npm run dev` if needed.
 
 ## API
 
@@ -72,7 +68,6 @@ The budget tool also accepts an optional proposed purchase amount and calculates
 src/
   server.js                        entry point: builds everything once, then listen()
   app.js                           createApp({ routes }) + global error handler
-  config.js                        loads and validates environment variables
   routes/expenseRoutes.js          which URL goes to which controller
   controllers/expenseController.js reads the request, calls the service, sends the response
   views/responses.js               the JSON shapes every endpoint sends back
@@ -80,14 +75,16 @@ src/
   services/agent.js                registers the four custom tools
   services/tools.js                exposes the calculations to the agent using Zod schemas
   services/prompt.js               system prompt: use tool results for every number
-  services/aiModel.js              creates the one reusable ChatOpenAI client
   services/aiText.js               helpers that read text out of agent results
   services/agent-utils.js          agent message/limit helpers
   models/data.js                   the sample expense records and budget (pure data)
   models/domain.js                 the calculations (totals, breakdown, budget status)
 ```
 
-A request flows one way: **routes -> controller -> service -> model -> view**.
+The LLM client itself is not in this folder: `server.js` builds it with
+`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
+root `.env`. A request flows one way: **routes -> controller -> service ->
+model -> view**.
 Start by testing `models/domain.js`. Once its numbers make sense, look at how
 `services/tools.js` exposes those functions to the agent.
 

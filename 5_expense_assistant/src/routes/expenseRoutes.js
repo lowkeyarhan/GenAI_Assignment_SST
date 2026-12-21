@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { asyncRoute } from '../views/responses.js';
 
-// Routes: which URL goes to which controller. Nothing else happens here.
 export function createExpenseRoutes({ controller }) {
   const router = Router();
 
