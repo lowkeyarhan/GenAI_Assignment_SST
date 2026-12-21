@@ -15,7 +15,6 @@
     "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\" \"*.md\" \"*.json\""
   },
   "dependencies": {
-    "express": "^5.1.0",
     "@langchain/core": "^1.5.2"
   },
   "devDependencies": {

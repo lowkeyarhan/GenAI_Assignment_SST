@@ -1,5 +1,5 @@
 import { buildSupportMessages } from './prompt.js';
-import { isNonEmptyString, getTextContent, createUpstreamError } from './aiText.js';
+import { isNonEmptyString, getTextContent, createUpstreamError } from '../../../shared/aiText.js';
 
 const ALLOWED_TONES = new Set(['professional', 'friendly', 'apologetic']);
 
