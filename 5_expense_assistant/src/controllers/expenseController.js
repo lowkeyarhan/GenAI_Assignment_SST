@@ -1,4 +1,5 @@
-import { successResponse, upstreamErrorResponse, validationError } from '../views/responses.js';
+import { successResponse, validationError } from '../views/responses.js';
+import { createUpstreamError } from '../services/aiText.js';
 
 export function createExpenseController({ service }) {
   if (!service || typeof service.execute !== 'function' || typeof service.validate !== 'function') {
@@ -13,16 +14,11 @@ export function createExpenseController({ service }) {
       return response.status(400).json(validationError(validation));
     }
 
-    try {
-      const answer = await service.execute(request.body);
-      if (typeof answer !== 'string' || !answer.trim()) {
-        throw new Error('The AI service returned an empty response.');
-      }
-      return response.status(200).json(successResponse(answer.trim()));
-    } catch (error) {
-      console.error('[request] Upstream operation failed:', error?.message || 'Unknown error');
-      return response.status(502).json(upstreamErrorResponse());
+    const answer = await service.execute(request.body);
+    if (typeof answer !== 'string' || !answer.trim()) {
+      throw createUpstreamError();
     }
+    return response.status(200).json(successResponse(answer.trim()));
   }
 
   return { handle };
