@@ -39,6 +39,7 @@
 ### Task 1-6: Refactor project NN (repeat identical loop for 01..06)
 
 **Files (per project):**
+
 - Create: `src/routes/<name>Routes.js`, `src/controllers/<name>Controller.js`,
   `src/views/responses.js`, `src/services/aiText.js`, renamed service/aiModel/prompt/agent/tools files (`git mv`)
 - Create (models): 01 `src/models/companyPolicies.js`; 02 `src/models/rubric.js`;

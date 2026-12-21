@@ -11,14 +11,14 @@ one you need — no project imports code from another.
 
 ## Projects
 
-| #   | Project                                                            | Endpoint               | Port | Needs            |
-| --- | ------------------------------------------------------------------ | ---------------------- | ---- | ---------------- |
-| 01  | [AI Customer Support Assistant](./1_customer_support/README.md)    | `POST /support/reply`  | 3001 | OpenAI           |
-| 02  | [AI Interview Feedback System](./2_interview_evaluator/README.md)  | `POST /interview/evaluate` | 3002 | OpenAI           |
-| 03  | [AI Career Research Assistant](./3_career_research/README.md)      | `POST /career/analyze` | 3003 | OpenAI + Tavily  |
-| 04  | [AI University Helpdesk Agent](./4_university_helpdesk/README.md)  | `POST /helpdesk/chat`  | 3004 | OpenAI           |
-| 05  | [AI Smart Expense Assistant](./5_expense_assistant/README.md)      | `POST /expenses/chat`  | 3005 | OpenAI           |
-| 06  | [AI Shopping Advisor and Market Comparison Agent](./6_shopping_advisor/README.md) | `POST /shopping/chat`  | 3006 | OpenAI + Tavily  |
+| #   | Project                                                                           | Endpoint                   | Port | Needs           |
+| --- | --------------------------------------------------------------------------------- | -------------------------- | ---- | --------------- |
+| 01  | [AI Customer Support Assistant](./1_customer_support/README.md)                   | `POST /support/reply`      | 3001 | OpenAI          |
+| 02  | [AI Interview Feedback System](./2_interview_evaluator/README.md)                 | `POST /interview/evaluate` | 3002 | OpenAI          |
+| 03  | [AI Career Research Assistant](./3_career_research/README.md)                     | `POST /career/analyze`     | 3003 | OpenAI + Tavily |
+| 04  | [AI University Helpdesk Agent](./4_university_helpdesk/README.md)                 | `POST /helpdesk/chat`      | 3004 | OpenAI          |
+| 05  | [AI Smart Expense Assistant](./5_expense_assistant/README.md)                     | `POST /expenses/chat`      | 3005 | OpenAI          |
+| 06  | [AI Shopping Advisor and Market Comparison Agent](./6_shopping_advisor/README.md) | `POST /shopping/chat`      | 3006 | OpenAI + Tavily |
 
 Projects 01–02 call the model directly (`model.invoke()`). Projects 03–06 use a
 LangChain agent (`createAgent()`) with tools; 03 and 06 also search the web
