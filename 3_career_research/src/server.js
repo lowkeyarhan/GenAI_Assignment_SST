@@ -1,20 +1,26 @@
-import { loadConfig } from './config.js';
-import { createModel } from './services/aiModel.js';
 import { createApp } from './app.js';
 import { createCareerService } from './services/careerService.js';
 import { createCareerController } from './controllers/careerController.js';
 import { createCareerRoutes } from './routes/careerRoutes.js';
+import { createLLM, loadLLMConfig, loadRootEnv, requireEnv } from '../../shared/llm.js';
 
-// Build reusable dependencies once, instead of recreating them for each request.
-const config = loadConfig();
-const model = createModel(config);
+loadRootEnv();
+requireEnv('TAVILY_API_KEY', 'Add it to the root .env (see the root .env.example).');
+
+const DEFAULT_PORT = 3003;
+const port = Number(process.env.PORT ?? DEFAULT_PORT);
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('PORT must be an integer between 1 and 65535.');
+}
+
+const model = createLLM(loadLLMConfig());
 const service = createCareerService({ model });
 const controller = createCareerController({ service });
 const routes = createCareerRoutes({ controller });
 const app = createApp({ routes });
 
-const server = app.listen(config.port, () => {
-  console.info(`Server listening on http://localhost:${config.port}`);
+const server = app.listen(port, () => {
+  console.info(`Server listening on http://localhost:${port}`);
 });
 
 function shutdown(signal) {
