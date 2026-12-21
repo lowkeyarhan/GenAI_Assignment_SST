@@ -66,25 +66,16 @@ The budget tool also accepts an optional proposed purchase amount and calculates
 
 ```text
 src/
-  server.js                        entry point: builds everything once, then listen()
-  app.js                           createApp({ routes }) + global error handler
-  routes/expenseRoutes.js          which URL goes to which controller
-  controllers/expenseController.js reads the request, calls the service, sends the response
-  views/responses.js               the JSON shapes every endpoint sends back
-  middleware/errorHandler.js       all thrown errors become JSON responses
-  services/expenseService.js       invokes the expense agent, extracts the final answer
-  services/agent.js                registers the four custom tools
-  services/tools.js                exposes the calculations to the agent using Zod schemas
-  services/prompt.js               system prompt: use tool results for every number
-  services/aiText.js               helpers that read text out of agent results
-  services/agent-utils.js          agent message/limit helpers
-  models/data.js                   the sample expense records and budget (pure data)
-  models/domain.js                 the calculations (totals, breakdown, budget status)
+  server.js
+  models/data.js               the sample expense records and budget (pure data)
+  models/domain.js             the calculations (totals, breakdown, budget status)
+  services/agent.js            registers the four custom tools
+  services/expenseService.js   invokes the expense agent, extracts the final answer
+  services/prompt.js           system prompt: use tool results for every number
+  services/tools.js            exposes the calculations to the agent using Zod schemas
 ```
 
-The LLM client itself is not in this folder: `server.js` builds it with
-`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
-root `.env`. A request flows one way: **routes -> controller -> service ->
+The HTTP plumbing is shared too: `server.js` wires the pieces from `../../shared/` (`createLLM(loadLLMConfig())` for the model from the root `.env`, plus `createController`, `createRoutes`, `createApp`, and `startServer`), then hands requests to this project's service. A request flows one way: **routes -> controller -> service ->
 model -> view**.
 Start by testing `models/domain.js`. Once its numbers make sense, look at how
 `services/tools.js` exposes those functions to the agent.

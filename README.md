@@ -16,54 +16,51 @@ OpenRouter…).
 
 ## Projects
 
-| #   | Project                                                                           | Endpoint                   | Port | Needs           |
-| --- | --------------------------------------------------------------------------------- | -------------------------- | ---- | --------------- |
-| 01  | [AI Customer Support Assistant](./1_customer_support/README.md)                   | `POST /support/reply`      | 3001 | LLM             |
-| 02  | [AI Interview Feedback System](./2_interview_evaluator/README.md)                 | `POST /interview/evaluate` | 3002 | LLM             |
-| 03  | [AI Career Research Assistant](./3_career_research/README.md)                     | `POST /career/analyze`     | 3003 | LLM + Tavily    |
-| 04  | [AI University Helpdesk Agent](./4_university_helpdesk/README.md)                 | `POST /helpdesk/chat`      | 3004 | LLM             |
-| 05  | [AI Smart Expense Assistant](./5_expense_assistant/README.md)                     | `POST /expenses/chat`      | 3005 | LLM             |
-| 06  | [AI Shopping Advisor and Market Comparison Agent](./6_shopping_advisor/README.md) | `POST /shopping/chat`      | 3006 | LLM + Tavily    |
+| #   | Project                                                                           | Endpoint                   | Port | Needs        |
+| --- | --------------------------------------------------------------------------------- | -------------------------- | ---- | ------------ |
+| 01  | [AI Customer Support Assistant](./1_customer_support/README.md)                   | `POST /support/reply`      | 3001 | LLM          |
+| 02  | [AI Interview Feedback System](./2_interview_evaluator/README.md)                 | `POST /interview/evaluate` | 3002 | LLM          |
+| 03  | [AI Career Research Assistant](./3_career_research/README.md)                     | `POST /career/analyze`     | 3003 | LLM + Tavily |
+| 04  | [AI University Helpdesk Agent](./4_university_helpdesk/README.md)                 | `POST /helpdesk/chat`      | 3004 | LLM          |
+| 05  | [AI Smart Expense Assistant](./5_expense_assistant/README.md)                     | `POST /expenses/chat`      | 3005 | LLM          |
+| 06  | [AI Shopping Advisor and Market Comparison Agent](./6_shopping_advisor/README.md) | `POST /shopping/chat`      | 3006 | LLM + Tavily |
 
 Projects 01–02 call the model directly (`model.invoke()`). Projects 03–06 use a
 LangChain agent (`createAgent()`) with tools; 03 and 06 also search the web
 with Tavily. Deterministic work (totals, filters, stock, policy lookup) is
 always plain JavaScript in the model layer — the LLM only explains results.
 
-## Folder structure (beginner MVC)
+## Folder structure
 
-Every project uses the same adapted MVC-lite layout, because these are JSON
-APIs with no HTML pages — the "view" is the JSON response shape:
+Each project folder holds only project-specific code. Everything shared lives
+in `shared/` at the root:
 
 ```text
-src/
-  server.js                        entry point: builds everything once, then listen()
-  app.js                           createApp({ routes }) + global error handler
-  routes/<name>Routes.js           which URL goes to which controller
-  controllers/<name>Controller.js  reads the request, calls the service, sends the response
-  views/responses.js               the JSON shapes every endpoint sends back
-  middleware/errorHandler.js       all thrown errors become JSON responses
-  services/<name>Service.js        the use case (LLM / agent call, validation)
-  services/prompt.js               system/user messages for the AI
-  services/aiText.js               helpers that read text out of AI results
-  services/agent.js                agents only (03–06)
-  services/tools.js                LangChain tool wrappers (04–06)
-  services/search-tool.js          Tavily tool (03, 06)
-  services/agent-utils.js          agent message/limit helpers (03–06)
-  models/                          the facts + pure JavaScript logic
+<project>/
+  src/
+    server.js          wires the shared pieces + this project's service, then starts
+    services/          the use case: validation, LLM/agent call, prompts, tools
+    models/            this project's facts + plain-JavaScript logic (not in 03)
+  tests/  requests/  evidence/
+
+shared/
+  llm.js               loadRootEnv / loadLLMConfig / createLLM / requireEnv
+  errorHandler.js      errorHandler middleware + asyncRoute
+  app.js               createApp({ routes }) — Express setup
+  controller.js        createController({ service }) — validate, execute, respond
+  routes.js            createRoutes({ controller, path }) — /health + the endpoint
+  responses.js         success / validation-error JSON shapes
+  aiText.js            reading text and source URLs out of AI results
+  agentUtils.js        agent message + recursion-limit helpers (03–06)
+  httpServer.js        resolvePort / startServer (listen + graceful shutdown)
 ```
 
-Above the projects sits the shared root: `package.json` (owns
-`@langchain/openai` + `dotenv`), `.env.example`, and `shared/llm.js` —
-`loadRootEnv()`, `loadLLMConfig()`, `createLLM(config)`, `requireEnv(name)`.
-Each project's `server.js` calls `createLLM(loadLLMConfig())` to build its
-model client; everything else stays inside the project.
-
-A request flows one way: **routes -> controller -> service -> model -> view**.
-Not every project has every file: project 03 has no `models/` folder because it
-stores no data (its facts come live from Tavily search), and projects 01–02
-have no agent files because they call the model directly. Each project's README
-shows its exact tree. Designs:
+A request flows one way: **shared routes -> shared controller -> project
+service -> project model -> shared responses**, with all thrown errors handled
+by the shared error middleware. Not every project has every file: project 03
+has no `models/` folder because it stores no data (its facts come live from
+Tavily search), and projects 01–02 have no agent files because they call the
+model directly. Each project's README shows its exact tree. Designs:
 [`docs/superpowers/specs/2026-12-21-mvc-refactor-design.md`](./docs/superpowers/specs/2026-12-21-mvc-refactor-design.md),
 [`docs/superpowers/specs/2026-12-21-central-llm-design.md`](./docs/superpowers/specs/2026-12-21-central-llm-design.md).
 
@@ -108,6 +105,7 @@ Each project also has `requests/assignment.http` and
 - All credentials live in the single root `.env` (git-ignored): the LLM key
   and the Tavily key. Never commit a real `.env`; the root `.env.example`
   documents every variable.
-- Only the LLM client/config is shared (`shared/llm.js`). Everything else —
-  routes, services, prompts, tools, tests — stays inside its own project, so
-  a project folder still reads standalone except for that one import.
+- Shared plumbing (LLM config, app/controller/routes factories, error
+  handling, server startup) lives once in `shared/`; this project's own code
+  is only its service, prompt, tools, and data/logic in `src/models/` +
+  `src/services/`, plus its tests.

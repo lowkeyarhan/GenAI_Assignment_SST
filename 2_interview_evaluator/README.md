@@ -64,23 +64,15 @@ The prompt defines a rubric: conceptual correctness (5 points), completeness (3 
 
 ```text
 src/
-  server.js                          entry point: builds everything once, then listen()
-  app.js                             createApp({ routes }) + global error handler
-  routes/interviewRoutes.js          which URL goes to which controller
-  controllers/interviewController.js reads the request, calls the service, sends the response
-  views/responses.js                 the JSON shapes every endpoint sends back
-  middleware/errorHandler.js         all thrown errors become JSON responses
-  services/interviewService.js       validates input, calls the AI model
-  services/prompt.js                 system/user messages; rubric text in the model
-  services/aiText.js                 helpers that read text out of AI results
-  models/rubric.js                   the evaluation rubric (pure data)
+  server.js
+  models/rubric.js               the evaluation rubric (pure data)
+  services/interviewService.js   validates input, calls the AI model
+  services/prompt.js             system/user messages; rubric text in the model
 ```
 
-The LLM client itself is not in this folder: `server.js` builds it with
-`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
-root `.env`. A request flows one way: **routes -> controller -> service ->
+The HTTP plumbing is shared too: `server.js` wires the pieces from `../../shared/` (`createLLM(loadLLMConfig())` for the model from the root `.env`, plus `createController`, `createRoutes`, `createApp`, and `startServer`), then hands requests to this project's service. A request flows one way: **routes -> controller -> service ->
 model -> view**.
-Start with `server.js`, then follow a request through `routes/`, `controllers/`, and `services/`.
+Start with `server.js`, then follow the request into `services/`.
 
 ## Tests and manual requests
 

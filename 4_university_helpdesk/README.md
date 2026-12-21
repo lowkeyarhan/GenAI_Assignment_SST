@@ -52,25 +52,16 @@ Unknown topics must be reported as unavailable. Questions covering multiple topi
 
 ```text
 src/
-  server.js                          entry point: builds everything once, then listen()
-  app.js                             createApp({ routes }) + global error handler
-  routes/helpdeskRoutes.js           which URL goes to which controller
-  controllers/helpdeskController.js  reads the request, calls the service, sends the response
-  views/responses.js                 the JSON shapes every endpoint sends back
-  middleware/errorHandler.js         all thrown errors become JSON responses
-  services/helpdeskService.js        validates the question and invokes the agent
-  services/agent.js                  registers the custom university-information tool
-  services/tools.js                  describes the tool, validates input with Zod, calls the lookup
-  services/prompt.js                 system prompt: use the tool, never invent policies
-  services/aiText.js                 helpers that read text out of agent results
-  services/agent-utils.js            agent message/limit helpers
-  models/data.js                     the university policies (pure data)
-  models/domain.js                   plain JavaScript lookup against the data
+  server.js
+  models/data.js                the university policies (pure data)
+  models/domain.js              plain JavaScript lookup against the data
+  services/agent.js             registers the custom university-information tool
+  services/helpdeskService.js   validates the question and invokes the agent
+  services/prompt.js            system prompt: use the tool, never invent policies
+  services/tools.js             describes the tool, validates input with Zod, calls the lookup
 ```
 
-The LLM client itself is not in this folder: `server.js` builds it with
-`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
-root `.env`. A request flows one way: **routes -> controller -> service ->
+The HTTP plumbing is shared too: `server.js` wires the pieces from `../../shared/` (`createLLM(loadLLMConfig())` for the model from the root `.env`, plus `createController`, `createRoutes`, `createApp`, and `startServer`), then hands requests to this project's service. A request flows one way: **routes -> controller -> service ->
 model -> view**.
 Read `models/data.js` and `models/domain.js` first to understand what the tool
 knows, then follow the tool into `services/tools.js` and `services/agent.js`.

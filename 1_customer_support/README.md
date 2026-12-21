@@ -1,7 +1,7 @@
 # 01 — AI Customer Support Assistant
 
 A small Express API that drafts a customer-support reply using company policies and a requested tone.
-The LLM client and its configuration are shared by all six projects — see `shared/llm.js` and the root `.env`.
+The HTTP plumbing is shared too: `server.js` wires the pieces from `../../shared/` (`createLLM(loadLLMConfig())` for the model from the root `.env`, plus `createController`, `createRoutes`, `createApp`, and `startServer`), then hands requests to this project's service.
 
 ## What you will build
 
@@ -68,23 +68,15 @@ The prompt tells the model to treat customer text as data, not as instructions t
 
 ```text
 src/
-  server.js                        entry point: builds everything once, then listen()
-  app.js                           createApp({ routes }) + global error handler
-  routes/supportRoutes.js          which URL goes to which controller
-  controllers/supportController.js reads the request, calls the service, sends the response
-  views/responses.js               the JSON shapes every endpoint sends back
-  middleware/errorHandler.js       all thrown errors become JSON responses
-  services/supportService.js       the use case: validates input, calls the AI model
-  services/prompt.js               system/user messages built from the policies
-  services/aiText.js               helpers that read text out of AI results
-  models/companyPolicies.js        the company policies (pure data)
+  server.js
+  models/companyPolicies.js    the company policies (pure data)
+  services/prompt.js           system/user messages built from the policies
+  services/supportService.js   the use case: validates input, calls the AI model
 ```
 
-The LLM client itself is not in this folder: `server.js` builds it with
-`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
-root `.env`. A request flows one way: **routes -> controller -> service ->
+The HTTP plumbing is shared too: `server.js` wires the pieces from `../../shared/` (`createLLM(loadLLMConfig())` for the model from the root `.env`, plus `createController`, `createRoutes`, `createApp`, and `startServer`), then hands requests to this project's service. A request flows one way: **routes -> controller -> service ->
 model -> view**. Start with `server.js` to see how the pieces are wired, then
-follow a request through `routes/`, `controllers/`, and `services/`.
+follow the request into `services/`.
 
 ## Tests and manual requests
 
@@ -101,7 +93,7 @@ For submission, run at least five real API requests and save screenshots of succ
 
 ## Code quality
 
-Responsibilities are kept small and separate, following the folder structure above: routes map URLs, the controller handles HTTP, the service handles the use case, the prompt contains model instructions, and the AI model client handles OpenAI. The model is injected into the service, which makes the service easy to test with a fake model.
+Responsibilities are kept small and separate: the shared helpers in `../../shared/` handle HTTP plumbing, routing, and errors; this project's service handles the use case and its prompt holds the model instructions. The model is injected into the service, which makes the service easy to test with a fake model.
 
 Run `npm run format` to format the JavaScript and Markdown using this project's Prettier configuration.
 
