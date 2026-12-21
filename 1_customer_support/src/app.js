@@ -1,5 +1,5 @@
 import express from 'express';
-import { errorHandler } from './middleware/errorHandler.js';
+import { errorHandler } from '../../shared/errorHandler.js';
 
 export function createApp({ routes }) {
   if (!routes || typeof routes !== 'function') {
