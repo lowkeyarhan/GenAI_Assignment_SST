@@ -4,11 +4,9 @@ export function asyncRoute(handler) {
 
 export function errorHandler(error, _request, response, _next) {
   if (error instanceof SyntaxError && 'body' in error) {
-    return response
-      .status(400)
-      .json({
-        error: { code: 'VALIDATION_ERROR', message: 'Request body must contain valid JSON.' }
-      });
+    return response.status(400).json({
+      error: { code: 'VALIDATION_ERROR', message: 'Request body must contain valid JSON.' }
+    });
   }
 
   if (error?.type === 'entity.too.large') {
