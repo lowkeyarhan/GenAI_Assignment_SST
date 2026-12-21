@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
-import { createApp } from '../src/app.js';
-import { createExpenseController } from '../src/controllers/expenseController.js';
-import { createExpenseRoutes } from '../src/routes/expenseRoutes.js';
+import { createApp } from '../../shared/app.js';
+import { createController } from '../../shared/controller.js';
+import { createRoutes } from '../../shared/routes.js';
 
 function createTestApp(execute = async () => 'Test response.', validate = () => null) {
   const service = { validate, execute };
-  const controller = createExpenseController({ service });
-  const routes = createExpenseRoutes({ controller });
+  const controller = createController({ service });
+  const routes = createRoutes({ controller, path: '/expenses/chat' });
   return createApp({ routes });
 }
 

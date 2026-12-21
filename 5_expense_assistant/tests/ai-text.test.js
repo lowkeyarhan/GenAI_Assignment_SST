@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getTextContent, getFinalAgentText } from '../src/services/aiText.js';
+import { getTextContent, getFinalAgentText } from '../../shared/aiText.js';
 
 test('extracts text content blocks', () => {
   assert.equal(
