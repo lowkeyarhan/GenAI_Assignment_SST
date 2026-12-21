@@ -179,14 +179,14 @@ TAVILY_API_KEY=replace_me
 
 Use a distinct default port for each project to make local testing convenient:
 
-| Assignment | Default port |
-|---|---:|
-| 01 Customer Support | 3001 |
-| 02 Interview Evaluator | 3002 |
-| 03 Career Research | 3003 |
-| 04 University Helpdesk | 3004 |
-| 05 Expense Assistant | 3005 |
-| 06 Shopping Advisor | 3006 |
+| Assignment             | Default port |
+| ---------------------- | -----------: |
+| 01 Customer Support    |         3001 |
+| 02 Interview Evaluator |         3002 |
+| 03 Career Research     |         3003 |
+| 04 University Helpdesk |         3004 |
+| 05 Expense Assistant   |         3005 |
+| 06 Shopping Advisor    |         3006 |
 
 Rules:
 
@@ -304,7 +304,7 @@ import { ChatOpenAI } from "@langchain/openai";
 
 export const model = new ChatOpenAI({
   model: process.env.OPENAI_MODEL,
-  temperature: 0
+  temperature: 0,
 });
 ```
 
@@ -624,12 +624,28 @@ Accept `weeksAvailable` and adapt the roadmap, with input validation.
 
 ```js
 const universityInformation = [
-  { topic: "attendance", information: "Students must maintain a minimum attendance of 75%." },
-  { topic: "examination", information: "End-term examinations begin on December 15." },
-  { topic: "fees", information: "The semester fee payment deadline is December 5." },
+  {
+    topic: "attendance",
+    information: "Students must maintain a minimum attendance of 75%.",
+  },
+  {
+    topic: "examination",
+    information: "End-term examinations begin on December 15.",
+  },
+  {
+    topic: "fees",
+    information: "The semester fee payment deadline is December 5.",
+  },
   { topic: "library", information: "The library is open from 8 AM to 10 PM." },
-  { topic: "assignments", information: "Late submissions carry a penalty of 10% per day." },
-  { topic: "scholarship", information: "Students with a CGPA above 9 are eligible to apply for a merit scholarship." }
+  {
+    topic: "assignments",
+    information: "Late submissions carry a penalty of 10% per day.",
+  },
+  {
+    topic: "scholarship",
+    information:
+      "Students with a CGPA above 9 are eligible to apply for a merit scholarship.",
+  },
 ];
 ```
 
@@ -641,8 +657,8 @@ Input schema:
 
 ```js
 z.object({
-  topic: z.string().min(1).describe("University information topic to look up")
-})
+  topic: z.string().min(1).describe("University information topic to look up"),
+});
 ```
 
 The callback performs a lookup against the starter data and returns the matching policy/information or an explicit not-found result.
@@ -704,22 +720,22 @@ const expenses = [
   { id: 7, category: "food", amount: 950 },
   { id: 8, category: "shopping", amount: 3000 },
   { id: 9, category: "utilities", amount: 1800 },
-  { id: 10, category: "entertainment", amount: 700 }
+  { id: 10, category: "entertainment", amount: 700 },
 ];
 const monthlyBudget = 20000;
 ```
 
 ### Required deterministic reference values
 
-| Category | Amount |
-|---|---:|
-| Food | ₹2,200 |
-| Travel | ₹1,800 |
-| Shopping | ₹5,500 |
-| Entertainment | ₹2,200 |
-| Utilities | ₹1,800 |
-| **Total expenses** | **₹13,500** |
-| **Remaining budget** | **₹6,500** |
+| Category             |      Amount |
+| -------------------- | ----------: |
+| Food                 |      ₹2,200 |
+| Travel               |      ₹1,800 |
+| Shopping             |      ₹5,500 |
+| Entertainment        |      ₹2,200 |
+| Utilities            |      ₹1,800 |
+| **Total expenses**   | **₹13,500** |
+| **Remaining budget** |  **₹6,500** |
 
 ### Required custom tools
 
@@ -789,12 +805,52 @@ An `add_expense` tool is optional. Do not implement it unless the required work 
 
 ```js
 const products = [
-  { id: 1, name: "Lenovo IdeaPad", category: "laptop", price: 45000, stock: 8, ram: "8GB" },
-  { id: 2, name: "ASUS Vivobook", category: "laptop", price: 55000, stock: 5, ram: "16GB" },
-  { id: 3, name: "MacBook Air", category: "laptop", price: 90000, stock: 3, ram: "16GB" },
-  { id: 4, name: "Dell Inspiron", category: "laptop", price: 60000, stock: 0, ram: "16GB" },
-  { id: 5, name: "Logitech Mouse", category: "accessories", price: 1500, stock: 20 },
-  { id: 6, name: "Mechanical Keyboard", category: "accessories", price: 3500, stock: 12 }
+  {
+    id: 1,
+    name: "Lenovo IdeaPad",
+    category: "laptop",
+    price: 45000,
+    stock: 8,
+    ram: "8GB",
+  },
+  {
+    id: 2,
+    name: "ASUS Vivobook",
+    category: "laptop",
+    price: 55000,
+    stock: 5,
+    ram: "16GB",
+  },
+  {
+    id: 3,
+    name: "MacBook Air",
+    category: "laptop",
+    price: 90000,
+    stock: 3,
+    ram: "16GB",
+  },
+  {
+    id: 4,
+    name: "Dell Inspiron",
+    category: "laptop",
+    price: 60000,
+    stock: 0,
+    ram: "16GB",
+  },
+  {
+    id: 5,
+    name: "Logitech Mouse",
+    category: "accessories",
+    price: 1500,
+    stock: 20,
+  },
+  {
+    id: 6,
+    name: "Mechanical Keyboard",
+    category: "accessories",
+    price: 3500,
+    stock: 12,
+  },
 ];
 ```
 

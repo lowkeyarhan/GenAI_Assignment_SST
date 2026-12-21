@@ -60,16 +60,23 @@ export function collectToolSourceUrls(result) {
         try {
           const url = new URL(item.url);
           if (url.protocol === 'https:' || url.protocol === 'http:') urls.add(url.href);
-        } catch { /* Ignore malformed or non-URL result data. */ }
+        } catch {
+          /* Ignore malformed or non-URL result data. */
+        }
       }
-    } catch { /* A non-JSON tool result has no extractable source URLs. */ }
+    } catch {
+      /* A non-JSON tool result has no extractable source URLs. */
+    }
   }
   return [...urls];
 }
 
 export function formatSourceAppendix(urls) {
   if (!urls.length) return '';
-  const sourceLines = urls.slice(0, 8).map((url) => `- ${url}`).join('\n');
+  const sourceLines = urls
+    .slice(0, 8)
+    .map((url) => `- ${url}`)
+    .join('\n');
   return `\n\nSources retrieved during this request:\n${sourceLines}`;
 }
 

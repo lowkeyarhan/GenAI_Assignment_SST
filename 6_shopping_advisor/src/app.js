@@ -14,28 +14,31 @@ export function createApp({ service }) {
     return response.status(200).json({ status: 'ok' });
   });
 
-  app.post('/shopping/chat', asyncRoute(async (request, response) => {
-    const validation = service.validate(request.body);
-    if (validation) {
-      return response.status(400).json(validationError(validation));
-    }
-
-    try {
-      const answer = await service.execute(request.body);
-      if (typeof answer !== 'string' || !answer.trim()) {
-        throw new Error('The AI service returned an empty response.');
+  app.post(
+    '/shopping/chat',
+    asyncRoute(async (request, response) => {
+      const validation = service.validate(request.body);
+      if (validation) {
+        return response.status(400).json(validationError(validation));
       }
-      return response.status(200).json({ response: answer.trim() });
-    } catch (error) {
-      console.error('[request] Upstream operation failed:', error?.message || 'Unknown error');
-      return response.status(502).json({
-        error: {
-          code: 'UPSTREAM_AI_ERROR',
-          message: 'The AI service could not complete the request. Please try again.'
+
+      try {
+        const answer = await service.execute(request.body);
+        if (typeof answer !== 'string' || !answer.trim()) {
+          throw new Error('The AI service returned an empty response.');
         }
-      });
-    }
-  }));
+        return response.status(200).json({ response: answer.trim() });
+      } catch (error) {
+        console.error('[request] Upstream operation failed:', error?.message || 'Unknown error');
+        return response.status(502).json({
+          error: {
+            code: 'UPSTREAM_AI_ERROR',
+            message: 'The AI service could not complete the request. Please try again.'
+          }
+        });
+      }
+    })
+  );
 
   // Convert malformed JSON and unexpected errors into safe API responses.
   app.use((error, _request, response, _next) => {
