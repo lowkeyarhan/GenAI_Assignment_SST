@@ -1,7 +1,6 @@
 import { HumanMessage, SystemMessage } from '@langchain/core/messages';
 import { COMPANY_POLICIES } from '../models/companyPolicies.js';
 
-// Keep company rules in a system message and customer text in a separate user message.
 export function buildSupportMessages({ customerName, complaint, tone }) {
   const policyText = COMPANY_POLICIES.map((policy) => `- ${policy}`).join('\n');
 

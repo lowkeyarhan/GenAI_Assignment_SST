@@ -1,6 +1,5 @@
 import { successResponse, upstreamErrorResponse, validationError } from '../views/responses.js';
 
-// Controller: reads the HTTP request, asks the service, sends the view response.
 export function createSupportController({ service }) {
   if (!service || typeof service.execute !== 'function' || typeof service.validate !== 'function') {
     throw new TypeError(

@@ -4,7 +4,6 @@ import { createSupportController } from './controllers/supportController.js';
 import { createSupportRoutes } from './routes/supportRoutes.js';
 import { createLLM, loadLLMConfig, loadRootEnv } from '../../shared/llm.js';
 
-// One .env at the repo root configures the LLM for every project.
 loadRootEnv();
 
 const DEFAULT_PORT = 3001;
@@ -13,7 +12,6 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('PORT must be an integer between 1 and 65535.');
 }
 
-// Build reusable dependencies once, instead of recreating them for each request.
 const model = createLLM(loadLLMConfig());
 const service = createSupportService({ model });
 const controller = createSupportController({ service });
