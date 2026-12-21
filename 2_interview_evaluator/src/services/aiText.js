@@ -1,5 +1,3 @@
-// Helpers for reading text out of AI results and checking service inputs.
-
 export function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }

@@ -1,7 +1,6 @@
 import { HumanMessage, SystemMessage } from '@langchain/core/messages';
 import { EVALUATION_RUBRIC } from '../models/rubric.js';
 
-// Keep the evaluation rules separate from the candidate's answer.
 export function buildInterviewMessages({
   topic,
   difficulty,
