@@ -53,14 +53,14 @@ The response is `{ "response": "..." }`. Empty prompts return HTTP 400. Agent/mo
 
 ## Store catalogue
 
-| Product | Category | Price | RAM | Stock |
-|---|---|---:|---:|---:|
-| Lenovo IdeaPad | Laptop | ₹45,000 | 8GB | 8 |
-| ASUS Vivobook | Laptop | ₹55,000 | 16GB | 5 |
-| MacBook Air | Laptop | ₹90,000 | 16GB | 3 |
-| Dell Inspiron | Laptop | ₹60,000 | 16GB | 0 |
-| Logitech Mouse | Accessories | ₹1,500 | — | 20 |
-| Mechanical Keyboard | Accessories | ₹3,500 | — | 12 |
+| Product             | Category    |   Price |  RAM | Stock |
+| ------------------- | ----------- | ------: | ---: | ----: |
+| Lenovo IdeaPad      | Laptop      | ₹45,000 |  8GB |     8 |
+| ASUS Vivobook       | Laptop      | ₹55,000 | 16GB |     5 |
+| MacBook Air         | Laptop      | ₹90,000 | 16GB |     3 |
+| Dell Inspiron       | Laptop      | ₹60,000 | 16GB |     0 |
+| Logitech Mouse      | Accessories |  ₹1,500 |    — |    20 |
+| Mechanical Keyboard | Accessories |  ₹3,500 |    — |    12 |
 
 These store prices and stock values are fictional. Maximum price is inclusive. If a minimum RAM is requested, products without enough RAM information are excluded. Out-of-stock products must not be presented as immediately purchasable.
 
@@ -68,19 +68,32 @@ These store prices and stock values are fictional. Maximum price is inclusive. I
 
 Use Tavily only for an explicit online/market comparison or current external research. Ordinary catalogue and stock questions must use the internal tools only. Store prices and external prices must be clearly labelled separately. Source URLs are included only when retrieved from Tavily results.
 
-## Beginner code walkthrough
+## Folder structure (beginner MVC)
 
-1. `src/server.js` creates the reusable model and app.
-2. `src/app.js` validates the question and handles the HTTP response.
-3. `src/service.js` invokes the agent and appends verified search URLs.
-4. `src/agent.js` registers the catalogue tools and Tavily tool.
-5. `src/tools.js` exposes product lookup, filtering, stock checks and deterministic bundle totals.
-6. `src/domain.js` applies the catalogue rules using normal JavaScript.
-7. `src/data.js` contains the fictional catalogue.
-8. `src/search-tool.js` wraps Tavily for external research.
-9. `src/prompt.js` explains when to use each tool and how to report evidence.
+```text
+src/
+  server.js                          entry point: builds everything once, then listen()
+  app.js                             createApp({ routes }) + global error handler
+  config.js                          loads and validates environment variables
+  routes/shoppingRoutes.js           which URL goes to which controller
+  controllers/shoppingController.js  reads the request, calls the service, sends the response
+  views/responses.js                 the JSON shapes every endpoint sends back
+  services/shoppingService.js        invokes the agent and appends verified search URLs
+  services/agent.js                  registers the catalogue tools and the Tavily tool
+  services/tools.js                  exposes lookup, filtering, stock checks and bundle totals
+  services/search-tool.js            wraps Tavily for external research
+  services/prompt.js                 system prompt: when to use each tool, how to report evidence
+  services/aiModel.js                creates the one reusable ChatOpenAI client
+  services/aiText.js                 helpers that read text and source URLs out of agent results
+  services/agent-utils.js            agent message/limit helpers
+  models/data.js                     the fictional product catalogue (pure data)
+  models/domain.js                   the catalogue rules in plain JavaScript
+```
 
-Read `data.js` and `domain.js` first. Then inspect `tools.js` and `search-tool.js` to see how the agent gets access to internal and external information.
+A request flows one way: **routes -> controller -> service -> model -> view**.
+Read `models/data.js` and `models/domain.js` first, then inspect
+`services/tools.js` and `services/search-tool.js` to see how the agent gets
+access to internal and external information.
 
 ## Tests and manual requests
 

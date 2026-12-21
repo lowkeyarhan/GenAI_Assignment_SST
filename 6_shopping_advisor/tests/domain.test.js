@@ -6,7 +6,7 @@ import {
   filterProducts,
   checkStock,
   calculateBundleTotal
-} from '../src/domain.js';
+} from '../src/models/domain.js';
 
 test('parses RAM safely', () => {
   assert.equal(parseRamGB('16GB'), 16);
@@ -22,7 +22,10 @@ test('finds products by normalized names', () => {
 
 test('applies inclusive maximum price and minimum RAM', () => {
   const matches = filterProducts({ category: 'laptop', maxPrice: 60_000, minRamGB: 16 });
-  assert.deepEqual(matches.map((item) => item.name), ['ASUS Vivobook', 'Dell Inspiron']);
+  assert.deepEqual(
+    matches.map((item) => item.name),
+    ['ASUS Vivobook', 'Dell Inspiron']
+  );
   assert.equal(matches[1].stock, 0);
   assert.equal(filterProducts({ category: 'laptop', maxPrice: 55_000 }).length, 2);
   assert.equal(filterProducts({ category: 'accessories', minRamGB: 8 }).length, 0);
@@ -37,7 +40,6 @@ test('checks stock and unknown products', () => {
   });
   assert.equal(checkStock('no such product').found, false);
 });
-
 
 test('calculates a bundle total and checks the budget', () => {
   const result = calculateBundleTotal(
@@ -55,26 +57,19 @@ test('calculates a bundle total and checks the budget', () => {
 });
 
 test('does not mark a bundle purchasable when stock is insufficient', () => {
-  const result = calculateBundleTotal(
-    [{ productName: 'Dell Inspiron', quantity: 1 }],
-    70_000
-  );
+  const result = calculateBundleTotal([{ productName: 'Dell Inspiron', quantity: 1 }], 70_000);
 
   assert.equal(result.enoughStock, false);
   assert.equal(result.canPurchase, false);
 });
 
 test('does not mark an unknown product bundle purchasable', () => {
-  const result = calculateBundleTotal(
-    [{ productName: 'Unknown laptop', quantity: 1 }],
-    70_000
-  );
+  const result = calculateBundleTotal([{ productName: 'Unknown laptop', quantity: 1 }], 70_000);
 
   assert.equal(result.items[0].found, false);
   assert.equal(result.withinBudget, null);
   assert.equal(result.canPurchase, false);
 });
-
 
 test('checks combined stock when the same product appears more than once', () => {
   const result = calculateBundleTotal([

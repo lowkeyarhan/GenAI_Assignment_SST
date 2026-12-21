@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createService, validateShoppingRequest } from '../src/service.js';
+import { createShoppingService, validateShoppingRequest } from '../src/services/shoppingService.js';
 
 test('validates the shopping prompt', () => {
   assert.equal(validateShoppingRequest({ prompt: 'Find a laptop under 60000' }), null);
@@ -11,7 +11,7 @@ test('adds source URLs only when they come from a search-tool result', async () 
   const url = 'https://shop.example.com/asus-vivobook';
   const searchResult = { results: [{ url }] };
 
-  const service = createService({
+  const service = createShoppingService({
     agent: {
       invoke: async () => ({
         messages: [
@@ -36,7 +36,7 @@ test('adds source URLs only when they come from a search-tool result', async () 
 
 test('returns the final answer for an internal-only product lookup', async () => {
   const answerText = 'The MacBook Air is ₹90,000 in the store catalogue.';
-  const service = createService({
+  const service = createShoppingService({
     agent: {
       invoke: async () => ({
         messages: [{ type: 'ai', content: answerText }]
@@ -48,7 +48,7 @@ test('returns the final answer for an internal-only product lookup', async () =>
 });
 
 test('maps agent failures to HTTP 502', async () => {
-  const service = createService({
+  const service = createShoppingService({
     agent: {
       invoke: async () => {
         throw new Error('private provider detail');
@@ -56,8 +56,8 @@ test('maps agent failures to HTTP 502', async () => {
     }
   });
 
-  await assert.rejects(
-    () => service.execute({ prompt: 'test' }),
-    { status: 502, code: 'UPSTREAM_AI_ERROR' }
-  );
+  await assert.rejects(() => service.execute({ prompt: 'test' }), {
+    status: 502,
+    code: 'UPSTREAM_AI_ERROR'
+  });
 });

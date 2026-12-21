@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createMarketSearchTool } from '../src/search-tool.js';
+import { createMarketSearchTool } from '../src/services/search-tool.js';
 
 test('wraps the external market search service', async () => {
   const queries = [];
@@ -14,7 +14,9 @@ test('wraps the external market search service', async () => {
   };
 
   const searchTool = createMarketSearchTool({ tavilySearch: fakeSearch });
-  const result = JSON.parse(await searchTool.invoke({ query: 'ASUS Vivobook current online price' }));
+  const result = JSON.parse(
+    await searchTool.invoke({ query: 'ASUS Vivobook current online price' })
+  );
 
   assert.equal(queries.length, 1);
   assert.equal(result.results[0].url, 'https://market.example/asus');

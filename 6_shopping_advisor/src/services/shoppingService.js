@@ -7,7 +7,7 @@ import {
   formatSourceAppendix,
   stripModelGeneratedUrls,
   createUpstreamError
-} from './http.js';
+} from './aiText.js';
 
 const requestSchema = z.object({
   prompt: z.string().trim().min(1).max(4_000)
@@ -18,7 +18,12 @@ export function validateShoppingRequest(body) {
   return result.success ? null : result.error.issues[0]?.message || 'Invalid request body.';
 }
 
-export function createService({ model, tavilySearch, logger = console, agent: injectedAgent }) {
+export function createShoppingService({
+  model,
+  tavilySearch,
+  logger = console,
+  agent: injectedAgent
+}) {
   const agent = injectedAgent || createShoppingAgent({ model, tavilySearch, logger });
 
   if (!agent || typeof agent.invoke !== 'function') {

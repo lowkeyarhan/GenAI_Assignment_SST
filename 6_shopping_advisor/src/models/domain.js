@@ -13,8 +13,9 @@ export function parseRamGB(value) {
 export function searchProduct(productName, catalogue = products) {
   const query = normalize(productName);
   if (!query) return { found: false, product: null };
-  const product = catalogue.find((item) => normalize(item.name) === query)
-    || catalogue.find((item) => normalize(item.name).includes(query));
+  const product =
+    catalogue.find((item) => normalize(item.name) === query) ||
+    catalogue.find((item) => normalize(item.name).includes(query));
   return { found: Boolean(product), product: product ? { ...product } : null };
 }
 
@@ -28,15 +29,17 @@ export function filterProducts({ category, maxPrice, minRamGB }, catalogue = pro
     throw new RangeError('minRamGB must be a positive finite number.');
   }
 
-  return catalogue.filter((product) => {
-    if (normalize(product.category) !== normalizedCategory) return false;
-    if (maxPrice !== undefined && product.price > maxPrice) return false;
-    if (minRamGB !== undefined) {
-      const ram = parseRamGB(product.ram);
-      if (ram === null || ram < minRamGB) return false;
-    }
-    return true;
-  }).map((product) => ({ ...product }));
+  return catalogue
+    .filter((product) => {
+      if (normalize(product.category) !== normalizedCategory) return false;
+      if (maxPrice !== undefined && product.price > maxPrice) return false;
+      if (minRamGB !== undefined) {
+        const ram = parseRamGB(product.ram);
+        if (ram === null || ram < minRamGB) return false;
+      }
+      return true;
+    })
+    .map((product) => ({ ...product }));
 }
 
 export function checkStock(productName, catalogue = products) {
@@ -120,6 +123,6 @@ export function calculateBundleTotal(items, budget, catalogue = products) {
     budget: budget ?? null,
     withinBudget,
     enoughStock,
-    canPurchase: enoughStock && (withinBudget !== false)
+    canPurchase: enoughStock && withinBudget !== false
   };
 }

@@ -1,44 +1,20 @@
 import express from 'express';
-import { asyncRoute, validationError } from './http.js';
+import {
+  internalErrorResponse,
+  payloadTooLargeResponse,
+  validationError
+} from './views/responses.js';
 
-export function createApp({ service }) {
-  if (!service || typeof service.execute !== 'function' || typeof service.validate !== 'function') {
-    throw new TypeError('createApp requires a service with validate() and execute() methods.');
+// Builds the Express app. Does not call listen() — see server.js for that.
+export function createApp({ routes }) {
+  if (!routes || typeof routes !== 'function') {
+    throw new TypeError('createApp requires routes created by createShoppingRoutes().');
   }
 
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
-
-  app.get('/health', (_request, response) => {
-    return response.status(200).json({ status: 'ok' });
-  });
-
-  app.post(
-    '/shopping/chat',
-    asyncRoute(async (request, response) => {
-      const validation = service.validate(request.body);
-      if (validation) {
-        return response.status(400).json(validationError(validation));
-      }
-
-      try {
-        const answer = await service.execute(request.body);
-        if (typeof answer !== 'string' || !answer.trim()) {
-          throw new Error('The AI service returned an empty response.');
-        }
-        return response.status(200).json({ response: answer.trim() });
-      } catch (error) {
-        console.error('[request] Upstream operation failed:', error?.message || 'Unknown error');
-        return response.status(502).json({
-          error: {
-            code: 'UPSTREAM_AI_ERROR',
-            message: 'The AI service could not complete the request. Please try again.'
-          }
-        });
-      }
-    })
-  );
+  app.use(routes);
 
   // Convert malformed JSON and unexpected errors into safe API responses.
   app.use((error, _request, response, _next) => {
@@ -47,21 +23,11 @@ export function createApp({ service }) {
     }
 
     if (error?.type === 'entity.too.large') {
-      return response.status(413).json({
-        error: {
-          code: 'PAYLOAD_TOO_LARGE',
-          message: 'Request body exceeds 100kb.'
-        }
-      });
+      return response.status(413).json(payloadTooLargeResponse());
     }
 
     console.error('[request] Unexpected application error:', error?.message || 'Unknown error');
-    return response.status(500).json({
-      error: {
-        code: 'INTERNAL_ERROR',
-        message: 'An unexpected server error occurred.'
-      }
-    });
+    return response.status(500).json(internalErrorResponse());
   });
 
   return app;

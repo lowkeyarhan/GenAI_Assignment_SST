@@ -1,6 +1,11 @@
 import { tool } from 'langchain';
 import { z } from 'zod';
-import { searchProduct, filterProducts, checkStock, calculateBundleTotal } from './domain.js';
+import {
+  searchProduct,
+  filterProducts,
+  checkStock,
+  calculateBundleTotal
+} from '../models/domain.js';
 
 export function createShoppingTools({ logger = console, functions = {} } = {}) {
   const search = functions.searchProduct || searchProduct;

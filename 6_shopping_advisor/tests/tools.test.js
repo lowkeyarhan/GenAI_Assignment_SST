@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createShoppingTools } from '../src/tools.js';
+import { createShoppingTools } from '../src/services/tools.js';
 
 test('exposes catalogue tools with deterministic results', async () => {
   const logs = [];
