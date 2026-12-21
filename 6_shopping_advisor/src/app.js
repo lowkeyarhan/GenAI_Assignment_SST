@@ -5,7 +5,6 @@ import {
   validationError
 } from './views/responses.js';
 
-// Builds the Express app. Does not call listen() — see server.js for that.
 export function createApp({ routes }) {
   if (!routes || typeof routes !== 'function') {
     throw new TypeError('createApp requires routes created by createShoppingRoutes().');
@@ -16,7 +15,6 @@ export function createApp({ routes }) {
   app.use(express.json({ limit: '100kb' }));
   app.use(routes);
 
-  // Convert malformed JSON and unexpected errors into safe API responses.
   app.use((error, _request, response, _next) => {
     if (error instanceof SyntaxError && 'body' in error) {
       return response.status(400).json(validationError('Request body must contain valid JSON.'));

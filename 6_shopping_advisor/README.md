@@ -16,16 +16,11 @@ An agent that recommends products from a fictional store catalogue and can compa
 
 - Node.js 20 or newer
 - npm
-- An OpenAI API key
-- A Tavily API key
+- One-time root setup (see the repo-root README): `npm install` at the root and a root `.env` — copy the root `.env.example` to `.env` and set `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` plus `TAVILY_API_KEY` there. Any OpenAI-compatible LLM endpoint works; this project also needs Tavily for external market research.
 
 ## Setup
 
-```bash
-cp .env.example .env
-```
-
-Add both keys to `.env`, then run:
+From this folder:
 
 ```bash
 npm install
@@ -33,7 +28,7 @@ npm test
 npm run dev
 ```
 
-The server starts on `http://localhost:3006` by default.
+The server starts on `http://localhost:3006` by default. Override per run with `PORT=3006 npm run dev` if needed. It refuses to start without `TAVILY_API_KEY` in the root `.env`.
 
 ## API
 
@@ -74,7 +69,6 @@ Use Tavily only for an explicit online/market comparison or current external res
 src/
   server.js                          entry point: builds everything once, then listen()
   app.js                             createApp({ routes }) + global error handler
-  config.js                          loads and validates environment variables
   routes/shoppingRoutes.js           which URL goes to which controller
   controllers/shoppingController.js  reads the request, calls the service, sends the response
   views/responses.js                 the JSON shapes every endpoint sends back
@@ -83,14 +77,16 @@ src/
   services/tools.js                  exposes lookup, filtering, stock checks and bundle totals
   services/search-tool.js            wraps Tavily for external research
   services/prompt.js                 system prompt: when to use each tool, how to report evidence
-  services/aiModel.js                creates the one reusable ChatOpenAI client
   services/aiText.js                 helpers that read text and source URLs out of agent results
   services/agent-utils.js            agent message/limit helpers
   models/data.js                     the fictional product catalogue (pure data)
   models/domain.js                   the catalogue rules in plain JavaScript
 ```
 
-A request flows one way: **routes -> controller -> service -> model -> view**.
+The LLM client itself is not in this folder: `server.js` builds it with
+`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
+root `.env`. A request flows one way: **routes -> controller -> service ->
+model -> view**.
 Read `models/data.js` and `models/domain.js` first, then inspect
 `services/tools.js` and `services/search-tool.js` to see how the agent gets
 access to internal and external information.

@@ -1,5 +1,3 @@
-// Helpers for reading text and source URLs out of AI/agent results.
-
 export function getTextContent(content) {
   if (typeof content === 'string') return content.trim();
   if (!Array.isArray(content)) return '';
