@@ -1,5 +1,5 @@
 import { buildSupportMessages } from './prompt.js';
-import { isNonEmptyString, getTextContent, createUpstreamError } from './http.js';
+import { isNonEmptyString, getTextContent, createUpstreamError } from './aiText.js';
 
 const ALLOWED_TONES = new Set(['professional', 'friendly', 'apologetic']);
 
@@ -23,7 +23,7 @@ export function validateSupportRequest(body) {
   return null;
 }
 
-export function createService({ model }) {
+export function createSupportService({ model }) {
   if (!model || typeof model.invoke !== 'function') {
     throw new TypeError('A model with invoke() is required.');
   }

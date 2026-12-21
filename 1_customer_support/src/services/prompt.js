@@ -1,11 +1,5 @@
 import { HumanMessage, SystemMessage } from '@langchain/core/messages';
-
-export const COMPANY_POLICIES = Object.freeze([
-  'Returns are accepted within seven days of delivery.',
-  'Refunds take five to seven business days after approval.',
-  'Damaged products are eligible for replacement after verification.',
-  'Orders may be cancelled only before shipment.'
-]);
+import { COMPANY_POLICIES } from '../models/companyPolicies.js';
 
 // Keep company rules in a system message and customer text in a separate user message.
 export function buildSupportMessages({ customerName, complaint, tone }) {

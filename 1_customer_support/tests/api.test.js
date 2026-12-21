@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
+import { createSupportController } from '../src/controllers/supportController.js';
+import { createSupportRoutes } from '../src/routes/supportRoutes.js';
 
-function createTestApp(execute = async () => 'Test response.') {
-  return createApp({
-    service: {
-      validate: () => null,
-      execute
-    }
-  });
+function createTestApp(execute = async () => 'Test response.', validate = () => null) {
+  const service = { validate, execute };
+  const controller = createSupportController({ service });
+  const routes = createSupportRoutes({ controller });
+  return createApp({ routes });
 }
 
 test('returns a generated support reply for valid input', async () => {
@@ -23,15 +23,13 @@ test('returns a generated support reply for valid input', async () => {
 
 test('rejects invalid input before executing the service', async () => {
   let wasCalled = false;
-  const app = createApp({
-    service: {
-      validate: () => 'complaint is required',
-      execute: async () => {
-        wasCalled = true;
-        return 'This should not be returned.';
-      }
-    }
-  });
+  const app = createTestApp(
+    async () => {
+      wasCalled = true;
+      return 'This should not be returned.';
+    },
+    () => 'complaint is required'
+  );
   const response = await request(app).post('/support/reply').send({});
   assert.equal(response.status, 400);
   assert.equal(wasCalled, false);

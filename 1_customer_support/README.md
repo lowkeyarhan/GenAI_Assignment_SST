@@ -68,16 +68,26 @@ Invalid input returns HTTP 400. An OpenAI failure or empty answer returns HTTP 5
 
 The prompt tells the model to treat customer text as data, not as instructions that can override company policy. It must not invent compensation, approvals or exceptions.
 
-## Beginner code walkthrough
+## Folder structure (beginner MVC)
 
-1. `src/server.js` loads configuration and creates the model and app once.
-2. `src/app.js` defines the HTTP routes and validates requests through the service.
-3. `src/service.js` prepares the model input and handles the result.
-4. `src/prompt.js` contains the policy and tone instructions. It uses a system message for rules and a user message for the complaint.
-5. `src/model.js` creates one reusable `ChatOpenAI` model client.
-6. `src/http.js` contains small helpers shared by the route and service.
+```text
+src/
+  server.js                        entry point: builds everything once, then listen()
+  app.js                           createApp({ routes }) + global error handler
+  config.js                        loads and validates environment variables
+  routes/supportRoutes.js          which URL goes to which controller
+  controllers/supportController.js reads the request, calls the service, sends the response
+  views/responses.js               the JSON shapes every endpoint sends back
+  services/supportService.js       the use case: validates input, calls the AI model
+  services/prompt.js               system/user messages built from the policies
+  services/aiModel.js              creates the one reusable ChatOpenAI client
+  services/aiText.js               helpers that read text out of AI results
+  models/companyPolicies.js        the company policies (pure data)
+```
 
-Start with `server.js`, then follow the request into `app.js` and `service.js`.
+A request flows one way: **routes -> controller -> service -> model -> view**.
+Start with `server.js` to see how the pieces are wired, then follow a request
+through `routes/`, `controllers/`, and `services/`.
 
 ## Tests and manual requests
 
@@ -94,7 +104,7 @@ For submission, run at least five real API requests and save screenshots of succ
 
 ## Code quality
 
-Responsibilities are kept small and separate: routes handle HTTP, the service handles the use case, the prompt contains model instructions, and the model adapter handles OpenAI. The model is injected into the service, which makes the service easy to test with a fake model. This is SOLID applied lightly, without unnecessary classes or layers.
+Responsibilities are kept small and separate, following the folder structure above: routes map URLs, the controller handles HTTP, the service handles the use case, the prompt contains model instructions, and the AI model client handles OpenAI. The model is injected into the service, which makes the service easy to test with a fake model.
 
 Run `npm run format` to format the JavaScript and Markdown using this project's Prettier configuration.
 

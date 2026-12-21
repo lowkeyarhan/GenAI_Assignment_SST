@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createService, validateSupportRequest } from '../src/service.js';
+import { createSupportService, validateSupportRequest } from '../src/services/supportService.js';
 
 const valid = { customerName: 'Rahul', complaint: 'Damaged product', tone: 'professional' };
 
@@ -13,7 +13,7 @@ test('validates required customer fields and tone', () => {
 
 test('invokes the injected model and extracts only textual content', async () => {
   let calls = 0;
-  const service = createService({
+  const service = createSupportService({
     model: {
       invoke: async (prompt) => {
         calls += 1;
@@ -32,9 +32,9 @@ test('invokes the injected model and extracts only textual content', async () =>
 });
 
 test('converts empty or failed model responses into upstream failures', async () => {
-  const empty = createService({ model: { invoke: async () => ({ content: '' }) } });
+  const empty = createSupportService({ model: { invoke: async () => ({ content: '' }) } });
   await assert.rejects(() => empty.execute(valid), { status: 502, code: 'UPSTREAM_AI_ERROR' });
-  const failed = createService({
+  const failed = createSupportService({
     model: {
       invoke: async () => {
         throw new Error('secret provider trace');
