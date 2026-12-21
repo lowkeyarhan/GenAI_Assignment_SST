@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test shared/llm.test.js"
+    "test": "node --test shared/llm.test.js shared/errorHandler.test.js"
   },
   "dependencies": {
     "@langchain/openai": "^1.8.6",
