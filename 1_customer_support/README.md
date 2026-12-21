@@ -1,7 +1,7 @@
 # 01 — AI Customer Support Assistant
 
 A small Express API that drafts a customer-support reply using company policies and a requested tone.
-This is a standalone project with its own dependencies and configuration.
+The LLM client and its configuration are shared by all six projects — see `shared/llm.js` and the root `.env`.
 
 ## What you will build
 
@@ -13,15 +13,11 @@ The model is **not an agent** in this assignment. There are no tools or web sear
 
 - Node.js 20 or newer
 - npm
-- An OpenAI API key
+- One-time root setup (see the repo-root README): `npm install` at the root and a root `.env` — copy the root `.env.example` to `.env` and set `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` there. Any OpenAI-compatible endpoint works.
 
 ## Setup
 
-```bash
-cp .env.example .env
-```
-
-Open `.env` and add your OpenAI API key. Keep this file private.
+From this folder:
 
 ```bash
 npm install
@@ -29,7 +25,7 @@ npm test
 npm run dev
 ```
 
-The development server starts on `http://localhost:3001` by default. Change `PORT` in `.env` if needed.
+The development server starts on `http://localhost:3001` by default. Override per run with `PORT=3001 npm run dev` if needed.
 
 ## API
 
@@ -74,20 +70,20 @@ The prompt tells the model to treat customer text as data, not as instructions t
 src/
   server.js                        entry point: builds everything once, then listen()
   app.js                           createApp({ routes }) + global error handler
-  config.js                        loads and validates environment variables
   routes/supportRoutes.js          which URL goes to which controller
   controllers/supportController.js reads the request, calls the service, sends the response
   views/responses.js               the JSON shapes every endpoint sends back
   services/supportService.js       the use case: validates input, calls the AI model
   services/prompt.js               system/user messages built from the policies
-  services/aiModel.js              creates the one reusable ChatOpenAI client
   services/aiText.js               helpers that read text out of AI results
   models/companyPolicies.js        the company policies (pure data)
 ```
 
-A request flows one way: **routes -> controller -> service -> model -> view**.
-Start with `server.js` to see how the pieces are wired, then follow a request
-through `routes/`, `controllers/`, and `services/`.
+The LLM client itself is not in this folder: `server.js` builds it with
+`createLLM(loadLLMConfig())` from `../../shared/llm.js`, configured by the
+root `.env`. A request flows one way: **routes -> controller -> service ->
+model -> view**. Start with `server.js` to see how the pieces are wired, then
+follow a request through `routes/`, `controllers/`, and `services/`.
 
 ## Tests and manual requests
 
