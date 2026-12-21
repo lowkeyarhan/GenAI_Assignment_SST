@@ -7,7 +7,7 @@ import {
   formatSourceAppendix,
   stripModelGeneratedUrls,
   createUpstreamError
-} from './http.js';
+} from './aiText.js';
 
 const requestSchema = z.object({
   targetRole: z.string().trim().min(1).max(120),
@@ -21,7 +21,12 @@ export function validateCareerRequest(body) {
   return result.success ? null : result.error.issues[0]?.message || 'Invalid request body.';
 }
 
-export function createService({ model, tavilySearch, logger = console, agent: injectedAgent }) {
+export function createCareerService({
+  model,
+  tavilySearch,
+  logger = console,
+  agent: injectedAgent
+}) {
   const agent = injectedAgent || createCareerAgent({ model, tavilySearch, logger });
 
   if (!agent || typeof agent.invoke !== 'function') {

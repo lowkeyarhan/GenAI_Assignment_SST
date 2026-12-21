@@ -1,10 +1,4 @@
-export function validationError(message) {
-  return { error: { code: 'VALIDATION_ERROR', message } };
-}
-
-export function isNonEmptyString(value) {
-  return typeof value === 'string' && value.trim().length > 0;
-}
+// Helpers for reading text and source URLs out of AI/agent results.
 
 export function getTextContent(content) {
   if (typeof content === 'string') return content.trim();
@@ -21,10 +15,6 @@ export function createUpstreamError() {
   error.status = 502;
   error.code = 'UPSTREAM_AI_ERROR';
   return error;
-}
-
-export function asyncRoute(handler) {
-  return (request, response, next) => Promise.resolve(handler(request, response, next)).catch(next);
 }
 
 export function getFinalAgentText(result) {
@@ -60,16 +50,23 @@ export function collectToolSourceUrls(result) {
         try {
           const url = new URL(item.url);
           if (url.protocol === 'https:' || url.protocol === 'http:') urls.add(url.href);
-        } catch { /* Ignore malformed or non-URL result data. */ }
+        } catch {
+          /* Ignore malformed or non-URL result data. */
+        }
       }
-    } catch { /* A non-JSON tool result has no extractable source URLs. */ }
+    } catch {
+      /* A non-JSON tool result has no extractable source URLs. */
+    }
   }
   return [...urls];
 }
 
 export function formatSourceAppendix(urls) {
   if (!urls.length) return '';
-  const sourceLines = urls.slice(0, 8).map((url) => `- ${url}`).join('\n');
+  const sourceLines = urls
+    .slice(0, 8)
+    .map((url) => `- ${url}`)
+    .join('\n');
   return `\n\nSources retrieved during this request:\n${sourceLines}`;
 }
 

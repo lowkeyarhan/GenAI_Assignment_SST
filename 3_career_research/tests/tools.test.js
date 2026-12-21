@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSearchTool } from '../src/search-tool.js';
+import { createSearchTool } from '../src/services/search-tool.js';
 
 test('wraps Tavily search and logs tool execution', async () => {
   const calls = [];

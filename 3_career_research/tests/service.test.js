@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createService, validateCareerRequest } from '../src/service.js';
+import { createCareerService, validateCareerRequest } from '../src/services/careerService.js';
 
 const valid = {
   targetRole: 'Backend Developer',
@@ -22,7 +22,7 @@ test('returns source URLs found in actual search-tool messages', async () => {
     results: [{ url, title: 'Backend role' }]
   };
 
-  const service = createService({
+  const service = createCareerService({
     agent: {
       invoke: async () => ({
         messages: [
@@ -46,12 +46,10 @@ test('returns source URLs found in actual search-tool messages', async () => {
 });
 
 test('does not trust a source link written only by the model', async () => {
-  const service = createService({
+  const service = createCareerService({
     agent: {
       invoke: async () => ({
-        messages: [
-          { type: 'ai', content: 'Market data: https://fake.example/job' }
-        ]
+        messages: [{ type: 'ai', content: 'Market data: https://fake.example/job' }]
       })
     }
   });
@@ -62,7 +60,7 @@ test('does not trust a source link written only by the model', async () => {
 });
 
 test('maps agent failures to HTTP 502 errors', async () => {
-  const service = createService({
+  const service = createCareerService({
     agent: {
       invoke: async () => {
         throw new Error('provider failure');
@@ -70,8 +68,5 @@ test('maps agent failures to HTTP 502 errors', async () => {
     }
   });
 
-  await assert.rejects(
-    () => service.execute(valid),
-    { status: 502, code: 'UPSTREAM_AI_ERROR' }
-  );
+  await assert.rejects(() => service.execute(valid), { status: 502, code: 'UPSTREAM_AI_ERROR' });
 });
