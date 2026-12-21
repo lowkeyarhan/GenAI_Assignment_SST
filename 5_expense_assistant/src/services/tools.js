@@ -5,7 +5,7 @@ import {
   calculateCategoryExpenses,
   calculateExpenseBreakdown,
   calculateBudgetStatus
-} from './domain.js';
+} from '../models/domain.js';
 
 const emptySchema = z.object({}).strict();
 

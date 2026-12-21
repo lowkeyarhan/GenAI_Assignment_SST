@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createExpenseTools } from '../src/tools.js';
+import { createExpenseTools } from '../src/services/tools.js';
 
 test('exposes four independently invokable deterministic tools', async () => {
   const logs = [];
@@ -13,6 +13,6 @@ test('exposes four independently invokable deterministic tools', async () => {
   assert.equal(JSON.parse(total).totalExpenses, 13_500);
   assert.equal(JSON.parse(food).amount, 2_200);
   assert.equal(JSON.parse(breakdown).breakdown[0].category, 'shopping');
-  assert.equal(JSON.parse(budget).difference, 1_500);
+  assert.equal(JSON.parse(budget).overBudgetBy, 1_500);
   assert.equal(logs.length, 4);
 });

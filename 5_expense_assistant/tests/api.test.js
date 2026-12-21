@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
+import { createExpenseController } from '../src/controllers/expenseController.js';
+import { createExpenseRoutes } from '../src/routes/expenseRoutes.js';
 
-function createTestApp(execute = async () => 'Test response.') {
-  return createApp({
-    service: {
-      validate: () => null,
-      execute
-    }
-  });
+function createTestApp(execute = async () => 'Test response.', validate = () => null) {
+  const service = { validate, execute };
+  const controller = createExpenseController({ service });
+  const routes = createExpenseRoutes({ controller });
+  return createApp({ routes });
 }
 
 test('returns an expense summary for a valid question', async () => {
@@ -23,18 +23,14 @@ test('returns an expense summary for a valid question', async () => {
 
 test('rejects invalid input before executing the service', async () => {
   let wasCalled = false;
-  const app = createApp({
-    service: {
-      validate: () => 'prompt is required',
-      execute: async () => {
-        wasCalled = true;
-        return 'This should not be returned.';
-      }
-    }
-  });
-  const response = await request(app)
-    .post('/expenses/chat')
-    .send({});
+  const app = createTestApp(
+    async () => {
+      wasCalled = true;
+      return 'This should not be returned.';
+    },
+    () => 'prompt is required'
+  );
+  const response = await request(app).post('/expenses/chat').send({});
   assert.equal(response.status, 400);
   assert.equal(wasCalled, false);
 });

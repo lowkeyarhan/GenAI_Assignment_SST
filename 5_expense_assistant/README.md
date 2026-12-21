@@ -53,31 +53,43 @@ The response is `{ "response": "..." }`. Empty prompts return HTTP 400. Agent/mo
 
 This is a fictional, static dataset for one simulated month. Amounts are in INR.
 
-| Category | Total |
-|---|---:|
-| Food | ₹2,200 |
-| Travel | ₹1,800 |
-| Shopping | ₹5,500 |
-| Entertainment | ₹2,200 |
-| Utilities | ₹1,800 |
+| Category           |       Total |
+| ------------------ | ----------: |
+| Food               |      ₹2,200 |
+| Travel             |      ₹1,800 |
+| Shopping           |      ₹5,500 |
+| Entertainment      |      ₹2,200 |
+| Utilities          |      ₹1,800 |
 | **Total expenses** | **₹13,500** |
 | **Monthly budget** | **₹20,000** |
-| **Remaining** | **₹6,500** |
+| **Remaining**      |  **₹6,500** |
 
 The budget tool also accepts an optional proposed purchase amount and calculates affordability and the amount over budget.
 
-## Beginner code walkthrough
+## Folder structure (beginner MVC)
 
-1. `src/server.js` creates the reusable model and app.
-2. `src/app.js` validates the HTTP request.
-3. `src/service.js` invokes the expense agent and extracts the final answer.
-4. `src/agent.js` registers the four custom tools.
-5. `src/tools.js` exposes the JavaScript calculations to the agent using Zod schemas.
-6. `src/domain.js` contains the calculations.
-7. `src/data.js` contains the sample records and budget.
-8. `src/prompt.js` tells the model to use tool results for every number.
+```text
+src/
+  server.js                        entry point: builds everything once, then listen()
+  app.js                           createApp({ routes }) + global error handler
+  config.js                        loads and validates environment variables
+  routes/expenseRoutes.js          which URL goes to which controller
+  controllers/expenseController.js reads the request, calls the service, sends the response
+  views/responses.js               the JSON shapes every endpoint sends back
+  services/expenseService.js       invokes the expense agent, extracts the final answer
+  services/agent.js                registers the four custom tools
+  services/tools.js                exposes the calculations to the agent using Zod schemas
+  services/prompt.js               system prompt: use tool results for every number
+  services/aiModel.js              creates the one reusable ChatOpenAI client
+  services/aiText.js               helpers that read text out of agent results
+  services/agent-utils.js          agent message/limit helpers
+  models/data.js                   the sample expense records and budget (pure data)
+  models/domain.js                 the calculations (totals, breakdown, budget status)
+```
 
-Start by testing `domain.js`. Once its numbers make sense, look at how `tools.js` exposes those functions to the agent.
+A request flows one way: **routes -> controller -> service -> model -> view**.
+Start by testing `models/domain.js`. Once its numbers make sense, look at how
+`services/tools.js` exposes those functions to the agent.
 
 ## Tests and manual requests
 
