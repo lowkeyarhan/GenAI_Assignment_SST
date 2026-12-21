@@ -1,13 +1,17 @@
 import { loadConfig } from './config.js';
-import { createModel } from './model.js';
+import { createModel } from './services/aiModel.js';
 import { createApp } from './app.js';
-import { createService } from './service.js';
+import { createInterviewService } from './services/interviewService.js';
+import { createInterviewController } from './controllers/interviewController.js';
+import { createInterviewRoutes } from './routes/interviewRoutes.js';
 
 // Build reusable dependencies once, instead of recreating them for each request.
 const config = loadConfig();
 const model = createModel(config);
-const service = createService({ model });
-const app = createApp({ service });
+const service = createInterviewService({ model });
+const controller = createInterviewController({ service });
+const routes = createInterviewRoutes({ controller });
+const app = createApp({ routes });
 
 const server = app.listen(config.port, () => {
   console.info(`Server listening on http://localhost:${config.port}`);

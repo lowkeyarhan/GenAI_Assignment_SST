@@ -1,5 +1,5 @@
 import { buildInterviewMessages } from './prompt.js';
-import { isNonEmptyString, getTextContent, createUpstreamError } from './http.js';
+import { isNonEmptyString, getTextContent, createUpstreamError } from './aiText.js';
 
 const REQUIRED_FIELDS = ['topic', 'difficulty', 'question', 'candidateAnswer'];
 
@@ -21,7 +21,7 @@ export function validateInterviewRequest(body) {
   return null;
 }
 
-export function createService({ model }) {
+export function createInterviewService({ model }) {
   if (!model || typeof model.invoke !== 'function') {
     throw new TypeError('A model with invoke() is required.');
   }

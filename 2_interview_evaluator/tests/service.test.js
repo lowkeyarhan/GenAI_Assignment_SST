@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createService, validateInterviewRequest } from '../src/service.js';
+import {
+  createInterviewService,
+  validateInterviewRequest
+} from '../src/services/interviewService.js';
 
 const valid = {
   topic: 'JavaScript',
@@ -16,7 +19,7 @@ test('validates required fields and optional reference answer', () => {
 });
 
 test('includes the rubric and candidate input in an injected model call', async () => {
-  const service = createService({
+  const service = createInterviewService({
     model: {
       invoke: async (prompt) => {
         assert.equal(prompt[0].getType(), 'system');
@@ -32,6 +35,12 @@ test('includes the rubric and candidate input in an injected model call', async 
 });
 
 test('maps provider failure to a safe upstream error', async () => {
-  const service = createService({ model: { invoke: async () => { throw new Error('private'); } } });
+  const service = createInterviewService({
+    model: {
+      invoke: async () => {
+        throw new Error('private');
+      }
+    }
+  });
   await assert.rejects(() => service.execute(valid), { status: 502, code: 'UPSTREAM_AI_ERROR' });
 });

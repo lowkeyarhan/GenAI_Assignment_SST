@@ -1,6 +1,4 @@
-export function validationError(message) {
-  return { error: { code: 'VALIDATION_ERROR', message } };
-}
+// Helpers for reading text out of AI results and checking service inputs.
 
 export function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
@@ -21,8 +19,4 @@ export function createUpstreamError() {
   error.status = 502;
   error.code = 'UPSTREAM_AI_ERROR';
   return error;
-}
-
-export function asyncRoute(handler) {
-  return (request, response, next) => Promise.resolve(handler(request, response, next)).catch(next);
 }
