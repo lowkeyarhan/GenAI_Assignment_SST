@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getTextContent, isNonEmptyString } from '../src/services/aiText.js';
+import { getTextContent, isNonEmptyString } from '../../shared/aiText.js';
 
 test('extracts text from strings and content blocks', () => {
   assert.equal(getTextContent('  direct answer  '), 'direct answer');
